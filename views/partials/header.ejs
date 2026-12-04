@@ -1,0 +1,24 @@
+    <header>
+        <a href="/">Engram</a>
+        <nav aria-label="Top Navigation Bar">
+            <% if (currentUser) { %> 
+                <a href="/dashboard">Dashboard</a>
+                <a href="/courses">Courses</a>
+                <a href="/assignments">Assignments</a>
+                <a href="/tasks">Tasks</a>
+                
+           
+                <form action="/logout" method="POST">
+                    <button type="submit">Log out</button> 
+                </form> 
+                <% } else { %> 
+                    <a href="/signin">Sign in</a> 
+                    <a href="/signup">Sign up</a> 
+                   
+             
+                  
+                   
+            <% } %>
+        </nav>
+    </header>
+

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> </title>
+</head>
+<body>
+
+<%- include("partials/header") %> 
+
+    <h1>Tasks</h1> 
+<p> Welcome Back, <%=user.userName %>!</p> 
+
+
+
+<main>
+
+<form action="/tasks" method="POST"> 
+    <label for="title">Task</label> 
+    <input id="title" name="title" required> 
+
+    <label for="dueDate">Due date</label> 
+    <input id="dueDate" name="dueDate" type="date">
+
+    <label for="course">Course</label> 
+    <select id="course" name="course">
+    <option value="">General Task - no course</option> 
+
+    <% courses.forEach(course => { %> 
+    <option value="<%= course._id %>"> 
+        <%= course.title %> - <%= course.semester %>
+    </option>
+        
+    <% }) %> 
+</select> 
+
+<button type="submit"> Add a Task</button>
+</form>
+
+<h2> Your Tasks </h2> 
+
+<% if (tasks.length === 0) { %> 
+    <p>No tasks have been created yet. Add one to start! </p>
+
+    <% } else { %> 
+        <ul>
+            <% tasks.forEach(task => { %> 
+            <li> 
+                <%= task.title %> 
+                <% if (task.dueDate) { %> 
+                
+                - due <%= new Date(task.dueDate).toLocaleDateString() %> 
+                <% } %>
+                - <%= task.course ? task.course.title : "General Task" %> 
+            </li>
+      <%   }) %> 
+    </ul>
+   <%  } %> 
+
+
+    
+</main> 
+</body>
+</html>

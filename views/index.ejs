@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<%- include("partials/header") %> 
+    
+<main class="landing-page">
+    <h1>Engram</h1> 
+    <p>Engram is an academic planning app that organizes assignments and deadlines into personalized study schedules based on students' workloads, availability, and learning techniques.</p> 
+</main> 
+    <!-- Add sign in and sign up buttons under here-->
+
+    <nav class="join-us" aria-label="Account Sign In and Creation"> 
+        <!--"buttons" and classes go here; just make them links-->
+        <a class="sign-up-button" href="/signup">Sign Up</a> 
+        <a class="sign-in-button" href="/signin">Sign In</a>
+
+        <form action="/logout" method="POST">
+            <button type="submit">Log out</button> 
+        </form> 
+    </nav>
+    
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> </title>
+    <link rel="stylesheet" href="/css/style.css"
+</head>
+<body>
+    <%- include("partials/header") %> 
+
+
+<main>
+
+
+    <h1>Assignment</h1>
+    <p> Keep track of assignments,  deadlines, and progress.</p> 
+
+    <form class= "assignment-form" action="/assignments" method="POST" enctype="multipart/form-data">
+    <label for="title">Assignment Name</label> 
+    <input id="title" name="title" type="text" placeholder="Example: Data Story 2: AirBNB" required>
+
+<!-- What course is it for-->
+ <label for="course">Course</label>
+<select id="course" name="course" required>
+    <option value="">Select a course</option> 
+    <% courses.forEach(course => { %> 
+        <option value="<%= course._id %>"> 
+            <%= course.title %> - <%= course.semester %> </option>
+            <% }) %> 
+        </select>  
+
+    <!--Type of assignment-->
+    <label for="assignmentType">Type of Assignment</label> 
+    <select id="assignmentType" name="assignmentType">
+    <option value="">Select an Assignment Type</option>
+    <option value="homework">Homework</option>
+    <option value="project">Project</option>
+    <option value="extraCredit">Extra Credit</option>
+    <option value="finalProject">Final Project</option>
+    <option value="optionalAssignment">Optional Assignment</option>
+    <option value="testExam">Test/Exam</option>
+    </select>
+
+
+    <!-- When is it due-->
+     <label for="dueDate">Due Date</label> 
+     <input id="dueDate" name="dueDate" type="date" required> 
+
+     <!--How long is this gonna take-->
+     <label for="estimatedCompletionTimeHours">Estimated time (hours)</label> 
+     <input id="estimatedCompletionTimeHours" name="estimatedCompletionTimeHours" type="number" min="0" step="0.5" required> 
+
+     <!-- Instructions-->
+
+     <label for="instructions">Assignment Instructions</label>
+     <textarea id="instructions" name="instructions" rows="4" placeholder="Add the assignment instructions here"></textarea>
+
+       <!-- Energy Levels (related to Focus levels in the future-->
+    <label for="energyLevel">Energy Reserves</label> 
+    <select id="energyLevel" name="energyLevel"> 
+    <option value="">Choose your current energy level / expected energy level</option>
+    <option value="low">Low</option>
+      <option value="medium">Medium</option>
+        <option value="high">High</option>
+    </select>
+
+    <!--File types it will take-->
+    <label for="files">Upload files</label>
+    <input id="files" name="files" type="file" accept=".pdf, .py, .md, .docx, .csv, .txt, .doc, .png, .jpg, .jpeg, .qmd, .heic, .R, .Rmd, .Rproj, .r, .RData, .Rds" multiple>
+    <p> You can upload up to 6 files, current file size limit is 10mb </p> 
+    <button type="submit">Save Assignment</button> 
+    </form> 
+
+    <section class="assignment-list"> 
+        <h2> Your assignment</h2> 
+
+        <% if (assignments.length === 0) { %> 
+        <p> No assignments yet</p> 
+        <% } else { %> 
+            <% assignments.forEach(assignment => { %> 
+            <article class="assignmentCard">
+                <h3> <%= assignment.title %> </h3> 
+            
+            <p>Course: 
+                <%= assignment.course 
+            ? assignment.course.title
+        : "Course unavailable" %> 
+            </p> 
+        
+        <p> Due: <%= new Date(assignment.dueDate).toLocaleDateString() %> </p>
+        <p> Status: <%=assignment.status %></p>
+    
+    <% if (assignment.files.length > 0)  { %> 
+    <h4> Attached files </h4> 
+<ul> 
+    <% assignment.files.forEach(file => { %> 
+    <li><a href="/assignments/<%= assignment._id %>/files/<%= file._id %> "> 
+        <%= file.originalName %>
+    </a> 
+</li>
+<% }) %> 
+    </ul> 
+<% } %> 
+            </article>
+          <%   }) %> 
+            
+           <%  } %> 
+        </section> 
+</main> 
+
+</body>
+</html>

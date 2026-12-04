@@ -1,0 +1,107 @@
+/*Replace this css, this is just for the demo page for technical*/ 
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #242938;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: white;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+header nav form {
+    margin: 0;
+}
+
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.assignment-form,
+.assignment-list {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: white;
+    border: 1px solid #dfe3ed;
+    border-radius: 12px;
+}
+
+.assignment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.assignment-form label {
+    font-weight: bold;
+}
+
+.assignment-form input,
+.assignment-form select,
+.assignment-form textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #c8ceda;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.assignment-form button {
+    align-self: flex-start;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #5356c9;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.assignment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.assignment-list h2,
+.assignment-list > p {
+    flex-basis: 100%;
+}
+
+.assignment-card {
+    flex: 1 1 260px;
+    padding: 1rem;
+    border: 1px solid #dfe3ed;
+    border-radius: 8px;
+    background: #fafbff;
+}
+
+@media (max-width: 600px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+    }
+}

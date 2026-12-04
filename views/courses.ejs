@@ -1,0 +1,50 @@
+
+<%- include("partials/header") %> 
+    
+    <main>
+        <h1>Courses</h1>
+        <p>Welcome, <%= user.userName %> </p> 
+        <p>Courses will be viewable here once built.</p>
+        <a href="/dashboard">Return to dashboard</a> 
+
+        <form action="/courses" method="POST"> 
+            <label for="title">Course name</label>
+            <input id="title" name="title" required> 
+
+            <label for="semester">Semester</label>
+            <input id="semester" name="semester" required>
+
+            <button type="submit">Add course</button>
+        </form>
+    </main>
+        <% if (courses.length === 0) { %> 
+        <p>No courses have been added yet. </p> 
+        <% } else { %> 
+    <% courses.forEach(course => { %> 
+    <section>
+        <h2><%= course.title %></h2> 
+        <p><%= course.semester %> </p> 
+
+        <% if (course.tasks.length === 0) { %> 
+            <p>This course does not have any tasks yet.</p> 
+            <% } else { %> 
+                <ul> 
+            <% course.tasks.forEach(task => { %> 
+            <li> 
+                <%= task.title %> 
+            <% if (task.dueDate) { %> 
+                - due <%= new Date(task.dueDate).toLocaleDateString() %> 
+                <% } %> 
+                <%= task.isComplete ? "(Complete)" : "" %> 
+            </li>
+            <% }) %> 
+        </ul>
+
+
+         <%   } %> 
+    </section>
+    <% }) %> 
+    <% } %> 
+ 
+</body>
+</html>
