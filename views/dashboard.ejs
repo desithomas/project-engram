@@ -9,6 +9,14 @@
 
 <%- include("partials/header") %> 
 
+<% errors.forEach((error) => { %>
+<p role="alert"><%= typeof error === "string" ? error : error.msg %></p>
+    <% }) %> 
+
+<% success.forEach((message) => { %> 
+<p role="status"><%= typeof message === "string" ? message : message.msg %> </p>
+<% }) %> 
+
     <h1>Dashboard</h1> 
 <p> Welcome Back, <%=user.userName %>!</p> 
 

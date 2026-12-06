@@ -1,8 +1,12 @@
 const passport = require("passport");
 const validator = require("validator");
-const User = require("../models/User")
-const crypto = require('crypto')
-const { createOAuthClient, GOOGLE_CALENDAR_SCOPES} = require('../config/googleCalendar')
+const User = require("../models/User");
+const crypto = require("crypto");
+const {
+  createOAuthClient,
+  GOOGLE_CALENDAR_SCOPES,
+  encryptGoogleCalendarRefreshToken,
+} = require("../config/googleCalendar");
 
 exports.getLogin = (req, res) => {
   if (req.user) {
@@ -10,7 +14,7 @@ exports.getLogin = (req, res) => {
   }
   res.render("signin", {
     title: "Sign-in",
-    errors: req.flash('errors').flat()
+    errors: req.flash("errors").flat(),
   });
 };
 
@@ -48,20 +52,20 @@ exports.postLogin = (req, res, next) => {
 };
 
 exports.logout = (req, res, next) => {
-    req.logout((error) => {
-        if (error) {
-            return next(error)
-        }
+  req.logout((error) => {
+    if (error) {
+      return next(error);
+    }
 
-        req.session.destroy((error) => {
-            if(error) {
-                return next(error)
-            }
+    req.session.destroy((error) => {
+      if (error) {
+        return next(error);
+      }
 
-            return res.redirect('/')
-        })
-    })
-}
+      return res.redirect("/");
+    });
+  });
+};
 
 exports.getSignup = (req, res) => {
   if (req.user) {
@@ -73,84 +77,157 @@ exports.getSignup = (req, res) => {
 };
 
 exports.postSignup = async (req, res, next) => {
-const userName = typeof req.body.username === "string" ? req.body.username.trim() : ""
-const email = typeof req.body.email === "string" ? req.body.email.trim() : ""
-const password = typeof req.body.password === "string" ? req.body.password : ""
-const confirmPassword = typeof req.body.confirmPassword === "string" ? req.body.confirmPassword : ""
+  const userName =
+    typeof req.body.username === "string" ? req.body.username.trim() : "";
+  const email = typeof req.body.email === "string" ? req.body.email.trim() : "";
+  const password =
+    typeof req.body.password === "string" ? req.body.password : "";
+  const confirmPassword =
+    typeof req.body.confirmPassword === "string"
+      ? req.body.confirmPassword
+      : "";
 
-const validationErrors = []
+  const validationErrors = [];
 
-if (!userName) {
-    validationErrors.push ({msg: "Username cannot be blank."})
-}
-if(!validator.isEmail(email)){
-    validationErrors.push({ msg: "Please enter a valid email address."})
-}
+  if (!userName) {
+    validationErrors.push({ msg: "Username cannot be blank." });
+  }
+  if (!validator.isEmail(email)) {
+    validationErrors.push({ msg: "Please enter a valid email address." });
+  }
 
-if(!validator.isLength(password, {min: 8})) {
+  if (!validator.isLength(password, { min: 8 })) {
     validationErrors.push({
-        msg: "Password must be at least 8 characters long."
-    })
-}
+      msg: "Password must be at least 8 characters long.",
+    });
+  }
 
-if (password !== confirmPassword){
-    validationErrors.push({ msg: "Passwords do not match."})
-}
+  if (password !== confirmPassword) {
+    validationErrors.push({ msg: "Passwords do not match." });
+  }
 
-if(validationErrors.length) {
-    req.flash("errors", validationErrors)
-    return res.redirect("/signup")
-}
+  if (validationErrors.length) {
+    req.flash("errors", validationErrors);
+    return res.redirect("/signup");
+  }
 
-const normalizedEmail = validator.normalizeEmail(email, {
+  const normalizedEmail = validator.normalizeEmail(email, {
     gmail_remove_dots: false,
-})
+  });
 
-try{
+  try {
     const existingUser = await User.findOne({
-        $or: [{email: normalizedEmail}, {userName}]
-    })
+      $or: [{ email: normalizedEmail }, { userName }],
+    });
 
-    if (existingUser){ req.flash("errors", {
-        msg: "An account with that email or username already exists."
-    })
-    return res.redirect("/signup")
-}
-
-const user = new User({
-    userName, 
-    email: normalizedEmail, 
-    password,
-})
-
-await user.save()
-
-req.logIn(user, (loginError) => {
-    if(loginError) {
-        return next(loginError)
+    if (existingUser) {
+      req.flash("errors", {
+        msg: "An account with that email or username already exists.",
+      });
+      return res.redirect("/signup");
     }
-    return res.redirect('/dashboard') 
-})
 
-} catch (error) {
-    return next(error)
-}
-}
+    const user = new User({
+      userName,
+      email: normalizedEmail,
+      password,
+    });
+
+    await user.save();
+
+    req.logIn(user, (loginError) => {
+      if (loginError) {
+        return next(loginError);
+      }
+      return res.redirect("/dashboard");
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
 
 exports.startGoogleCalendarOAuth = (req, res) => {
-  const state = crypto.randomBytes(32).toString('hex')
-  req.session.googleCalendarOAuthState = state
+  const state = crypto.randomBytes(32).toString("hex");
+  req.session.googleCalendarOAuthState = state;
 
-  const oauth2Client = createOAuthClient()
-  // Generate a url that asks permissions for the Google Calendar scope
-const authorizationUrl = oauth2Client.generateAuthUrl({
-  // 'online' (default) or 'offline' (gets refresh_token)
-  access_type: 'offline',
-  // Enable incremental authorization. Recommended as a best practice.
-  include_granted_scopes: true,
-  scope: GOOGLE_CALENDAR_SCOPES, 
-  state: state
-});
-  return res.redirect(authorizationUrl)
-}
+  const oauth2Client = createOAuthClient();
+  const authorizationOptions = {
+    // 'online' (default) or 'offline' (gets refresh_token)
+    access_type: "offline",
+    // Enable incremental authorization. Recommended as a best practice.
+    include_granted_scopes: true,
+    scope: GOOGLE_CALENDAR_SCOPES,
+    state: state,
+  };
 
+  if (!req.user.googleCalendarTokens?.encryptedRefreshToken) {
+    authorizationOptions.prompt = "consent";
+  }
+
+  const authorizationUrl = oauth2Client.generateAuthUrl(authorizationOptions);
+  return res.redirect(authorizationUrl);
+};
+
+exports.googleCalendarCallback = async (req, res, next) => {
+  const expectedState = req.session.googleCalendarOAuthState;
+  const returnedState = req.query.state;
+  //should only be used once
+  delete req.session.googleCalendarOAuthState;
+
+  if (
+    typeof expectedState !== "string" ||
+    typeof returnedState !== "string" ||
+    expectedState !== returnedState
+  ) {
+    req.flash(
+      "errors",
+      "Unable to verify connection to Google Calendar. Please try again.",
+    );
+    return res.redirect("/dashboard");
+  }
+  if (typeof req.query.error === "string") {
+    req.flash("errors", "Google Calendar access was not granted.");
+    return res.redirect("/dashboard");
+  }
+
+  const authorizationCode = req.query.code;
+
+  if (typeof authorizationCode !== "string") {
+    req.flash(
+      "errors",
+      "No authorization code was returned. Please try again.",
+    );
+    return res.redirect("/dashboard");
+  }
+  try {
+    const oauth2Client = createOAuthClient();
+    const { tokens } = await oauth2Client.getToken(authorizationCode);
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return next(
+        new Error(
+          "Could not find the signed in user for the Google Calendar connection",
+        ),
+      );
+    }
+
+    if (typeof tokens.refresh_token === "string") {
+      user.googleCalendarTokens = encryptGoogleCalendarRefreshToken(
+        tokens.refresh_token,
+      );
+    } else if (!user.googleCalendarTokens?.encryptedRefreshToken) {
+      req.flash(
+        "errors",
+        "No refresh token was provided. Please try to connect again.",
+      );
+
+      return res.redirect("/dashboard");
+    }
+    await user.save();
+    req.flash("success", "Google Calendar is connected!");
+    return res.redirect("/dashboard");
+  } catch (error) {
+    return next(error);
+  }
+};

@@ -12,6 +12,7 @@ const { ensureAuth, ensureGuest } = require("../middleware/auth");
 router.get("/signin", ensureGuest, authController.getLogin)
 router.get("/signup", ensureGuest, authController.getSignup)
 router.get('/auth/google/calendar', ensureAuth, authController.startGoogleCalendarOAuth)
+router.get('/auth/google/callback', ensureAuth, authController.googleCalendarCallback)
 router.post('/signin', ensureGuest, authController.postLogin)
 router.post('/signup', ensureGuest, authController.postSignup)
 router.post('/logout', ensureAuth, ensureGuest, authController.logout)
