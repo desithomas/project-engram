@@ -14,10 +14,10 @@ exports.getCalendar = (req, res, next) => {
 }
 
 exports.savePublicCalendarId = async (req, res, next) => {
-    const calendarId = typeof req.body.public.publicGoogleCalendarId === "string" ? req.body.publicGoogleCalendarId.trim() : ""
+    const calendarId = typeof req.body.publicGoogleCalendarId === "string" ? req.body.publicGoogleCalendarId.trim() : ""
 
     if (!calendarId) {
-        req.flash("errors", "Enter a Google Calendar ID, pretty, pretty please. You need it.")
+        return req.flash("errors", "Enter a Google Calendar ID, pretty, pretty please. You need it.")
     }
 
     try { 
@@ -30,3 +30,4 @@ exports.savePublicCalendarId = async (req, res, next) => {
         return next(error)
     }
 }
+

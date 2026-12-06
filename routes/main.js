@@ -10,7 +10,7 @@ const homeController = require("../controllers/home");
 
 const { ensureAuth, ensureGuest } = require("../middleware/auth");
 
-const calendarController = require("../controllers/calendars")
+const calendarController = require("../controllers/calendar")
 
 //Main Routes - simplified for now
 router.get("/", homeController.getIndex);
