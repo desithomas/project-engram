@@ -4,11 +4,14 @@ const authController = require("../controllers/auth");
 
 const { ensureAuth, ensureGuest } = require("../middleware/auth");
 
+
+
 //sign in routes and sign up routes
 
 //ensureGuest even for signed in users tso that they can be redirected if they try to sign in again
 router.get("/signin", ensureGuest, authController.getLogin)
 router.get("/signup", ensureGuest, authController.getSignup)
+router.get('/auth/google/calendar', ensureAuth, authController.startGoogleCalendarOAuth)
 router.post('/signin', ensureGuest, authController.postLogin)
 router.post('/signup', ensureGuest, authController.postSignup)
 router.post('/logout', ensureAuth, ensureGuest, authController.logout)

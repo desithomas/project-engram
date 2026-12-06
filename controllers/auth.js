@@ -1,6 +1,8 @@
 const passport = require("passport");
 const validator = require("validator");
-const User = require("../models/User");
+const User = require("../models/User")
+const crypto = require('crypto')
+const { createOAuthClient, GOOGLE_CALENDAR_SCOPES} = require('../config/googleCalendar')
 
 exports.getLogin = (req, res) => {
   if (req.user) {
@@ -134,3 +136,21 @@ req.logIn(user, (loginError) => {
     return next(error)
 }
 }
+
+exports.startGoogleCalendarOAuth = (req, res) => {
+  const state = crypto.randomBytes(32).toString('hex')
+  req.session.googleCalendarOAuthState = state
+
+  const oauth2Client = createOAuthClient()
+  // Generate a url that asks permissions for the Google Calendar scope
+const authorizationUrl = oauth2Client.generateAuthUrl({
+  // 'online' (default) or 'offline' (gets refresh_token)
+  access_type: 'offline',
+  // Enable incremental authorization. Recommended as a best practice.
+  include_granted_scopes: true,
+  scope: GOOGLE_CALENDAR_SCOPES, 
+  state: state
+});
+  return res.redirect(authorizationUrl)
+}
+
