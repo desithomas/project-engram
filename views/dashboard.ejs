@@ -26,10 +26,72 @@
 
 <main>
 
-    <h3>Your workspace</h3>
-    <p> Your courses and assignments will appear below this point</p> 
-    <h2>Your courses: </h2>
-    
+<h2>Current</h2> 
+<h3>Your Assignments</h3> 
+<% if (currentAssignments.length === 0) { %> 
+    <p>No current assignments.</p>
+<% } else { %> 
+<ul>
+    <% currentAssignments.forEach(assignment => { %> 
+    <li>
+        <%= assignment.title %> - <% if (assignment.daysUntilDue === 0){ %> 
+        Due today
+    <% } else { %> 
+    Due in <%= assignment.daysUntilDue %> days(s)
+    <%  } %> 
+        <li> 
+  <%   }) %> 
+</ul> 
+
+<% } %> 
+
+<h3>Tasks</h3> 
+<% if (currentTasks.length === 0) { %> 
+<p> No current tasks on your list. </p> 
+<% } else { %> 
+    <ul>
+        <% currentTasks.forEach(task => { %> 
+        <li> 
+            <%= task.title %> - 
+            <% if (task.daysUntilDue === null) { %> 
+            No Due Date recorded
+            <% } else if (task.daysUntilDue === 0) { %> 
+                Due today
+            <% } else { %> 
+            Due in <%= task.daysUntilDue %> day(s)
+        <% } %> 
+        </li> 
+        
+     <%   }) %> 
+    </ul>
+<% } %> 
+
+<h2>Overdue</h2>
+<h3>Assignments </h3>
+<% if (overDueAssignments.length === 0) { %> 
+    <p>No overdue assignments<p>
+    <% } else { %> 
+    <ul>
+        <% overDueAssignments.forEach(assignment => { %> 
+        <li>
+            <%= assignment.title %> - 
+            Overdue by <%= Math.abs(assignment.daysUntilDue) %> day(s)
+        </li>
+        <% }) %> 
+    </ul> 
+<% } %> 
+
+<h3>Tasks </h3> 
+<% if (completedTasks.length === 0) { %> 
+    <p> No completed tasks. </p>
+    <% } else { %> 
+        <ul>
+            <% completedTasks.forEach(task => { %> 
+<li><%= task.title %> </li>
+    <% }) %> 
+            </ul> 
+<% } %>
+
 </main> 
 </body>
 </html>
