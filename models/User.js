@@ -5,6 +5,15 @@ const UserSchema = new mongoose.Schema({
   userName: { type: String, unique: true },
   email: { type: String, unique: true },
   password: String,
+  googleCalendarTokens:{
+    encryptedRefreshToken: String, 
+     iv: String,
+    authTag: String, 
+  }, 
+  publicGoogleCalendarId: {
+    type: String, 
+    trim: true,
+  }
 });
 
 // Password hash middleware.

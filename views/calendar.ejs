@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-color-theme="dark">
+   <!-- STANDARD JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/all/global.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/google-calendar@7.1.5/global.js"></script>
+
+    <!-- THEME JS -->
+    <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/themes/monarch/global.js'></script>
+
+    <!-- STYLESHEETS -->
+    <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/skeleton.styles.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/themes/monarch/theme.styles.js'></script>
+    <link href='https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/themes/monarch/palettes/green.css' rel='stylesheet' />
+  
+  
+    <%- include('partials/header') %> 
+<main>
+    <h1>Calendar</h1>
+
+    <% errors.forEach((error) => { %> 
+    <p role="alert"><%= error %></p> 
+    <% }) %> 
+    <% success.forEach((message) => { %> 
+    <p role="status"><%= message %></p> 
+    <% }) %> 
+
+    <form action="/calendar/public-id" method="POST"> 
+        <label for="publicGoogleCalendarId"> Public Calendar Id </label>
+        <input id="publicGoogleCalendarId" name="publicGoogleCalendarId" type='text' value="<%= publicGoogleCalendarId %>" required>
+
+        <button type="submit">Save Calendar ID</button> 
+    </form> 
+
+    <% if (publicGoogleCalendarId) { %> 
+        <full-calendar id="engram-calendar" data-api-key="<%= googleCalendarApiKey %>" data-calendar-id="<%=publicGoogleCalendarId %>"></full-calendar> 
+
+        <script> 
+        const calendarElement = document.querySelector('#engram-calendar') 
+        
+        calendarElement.options = {
+            colorScheme: "dark",
+            initialView: "dayGridMonth", 
+            headerToolbar: {
+                left: "prev, next today", 
+                center: 'title', 
+                right: 'dayGridMonth, timeGridWeek, timeGridDay'
+            },
+            editable: false, 
+            selectable: false, 
+            googleCalendarApiKey: calendarElement.dataset.apiKey, 
+            events: {
+                googleCalendarId: calendarElement.dataset.calendarId
+            }
+
+        }
+        </script>
+        <% } %> 
+</main>
+</body>
+</html>
