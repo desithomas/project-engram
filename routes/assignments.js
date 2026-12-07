@@ -21,4 +21,6 @@
     })
  }, assignmentsController.createAssignment)
 
+ router.post('/:assignmentId/complete',  ensureAuth, assignmentsController.completeAssignment)
+
  module.exports = router

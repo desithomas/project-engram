@@ -200,3 +200,21 @@ res.setHeader("Content-Type", "application/octet-stream")
 
 await pipeline(Readable.fromWeb(cloudinaryResponse.body), res)
 }
+
+exports.completeAssignment = async (req, res) => { 
+    if (!mongoose.isValidObjectId(req.params.assignmentId)){
+        return res.sendStatus(404)
+    }
+    const assignment= await Assignment.findOneAndUpdate(
+        {_id: req.params.assignmentId, 
+            user: req.user._id, 
+            status: { $ne: "abandoned"}
+        }, 
+        {status: "completed"}
+    )
+    if (!assignment) {
+        return res.sendStatus(404)
+    }
+    req.flash("success", "Assignment marked complete.")
+    res.redirect('/dashboard')
+}

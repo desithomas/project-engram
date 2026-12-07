@@ -18,7 +18,11 @@ const getDaysUntilDue = (dueDate) => {
 exports.getDashboard = async (req, res) => {
     const tasks = await Task.find({user: req.user._id}).sort({dueDate: 1}).lean()
 
-    const assignments = await Assignment.find({ user: req.user._id}).sort({ dueDate: 1}).lean()
+    const assignments = await Assignment.find({ user: req.user._id}).populate({
+        path: "course", 
+        select: "title", 
+        match: {user: req.user._id}
+    }).sort({ dueDate: 1}).lean()
 
     const tasksWithDueDates = tasks.map(task => ({...task, daysUntilDue: task.dueDate ? getDaysUntilDue(task.dueDate) : null }))
 

@@ -25,7 +25,8 @@
 </form> 
 
 <main>
-
+    <section> 
+<!--Current Assignments section -->
 <h2>Current</h2> 
 <h3>Your Assignments</h3> 
 <% if (currentAssignments.length === 0) { %> 
@@ -34,17 +35,26 @@
 <ul>
     <% currentAssignments.forEach(assignment => { %> 
     <li>
-        <%= assignment.title %> - <% if (assignment.daysUntilDue === 0){ %> 
+        <%= assignment.title %> 
+        (<%= assignment.course ? assignment.course.title : "Course unavailable" %>) -  
+        <form action="/assignments/<%= assignment._id %>/complete" method="POST">
+    <button type="submit">Mark complete</button>
+</form> 
+        <% if (assignment.daysUntilDue === 0) { %> 
         Due today
     <% } else { %> 
-    Due in <%= assignment.daysUntilDue %> days(s)
+    Due in <%= assignment.daysUntilDue %> day(s)
     <%  } %> 
-        <li> 
+    </li> 
   <%   }) %> 
 </ul> 
 
 <% } %> 
+</section> 
 
+
+<!--Tasks Section -->
+<section> 
 <h3>Tasks</h3> 
 <% if (currentTasks.length === 0) { %> 
 <p> No current tasks on your list. </p> 
@@ -65,33 +75,75 @@
      <%   }) %> 
     </ul>
 <% } %> 
+</section> 
 
+   <!--Completed Section-->
+        <h2>Completed</h2> 
+        <h3>Assignments</h3> 
+        <% if (completedAssignments.length === 0) { %> 
+        <p> No assignments have been completed (yet). </p> 
+    <% } else { %> 
+        <ul> 
+            <% completedAssignments.forEach(assignment => { %> 
+            <li> 
+                <%= assignment.title %> 
+                (<%= assignment.course ? assignment.course.title : "Course unavailable" %>)
+            </li> 
+           <%  }) %> 
+        </ul>
+   <%  } %> 
+
+   <h3>Tasks</h3> 
+   <% if (completedTasks.length === 0) { %> 
+<p>No completed tasks (yet).</p> 
+<% } else { %> 
+    <ul>
+        <% completedTasks.forEach(task => { %> 
+            <li><%= task.title %> </li>
+        <% }) %> 
+     </ul>
+<% } %> 
+
+
+<!--OverDue Section-->
+<section> 
 <h2>Overdue</h2>
 <h3>Assignments </h3>
 <% if (overDueAssignments.length === 0) { %> 
-    <p>No overdue assignments<p>
+    <p>No overdue assignments.</p>
     <% } else { %> 
     <ul>
         <% overDueAssignments.forEach(assignment => { %> 
         <li>
-            <%= assignment.title %> - 
+            <%= assignment.title %> (<%= assignment.course ? assignment.course.title : "Course unavailable" %>)
+            <form action="/assignments/<%= assignment._id %>/complete" method="POST">
+    <button type="submit">Mark complete</button>
+</form> 
             Overdue by <%= Math.abs(assignment.daysUntilDue) %> day(s)
         </li>
         <% }) %> 
     </ul> 
 <% } %> 
 
+</section> 
+
+<!--Tasks Section-->
+<section> 
 <h3>Tasks </h3> 
-<% if (completedTasks.length === 0) { %> 
-    <p> No completed tasks. </p>
+<% if (overDueTasks.length === 0) { %> 
+    <p> No tasks are overdue. </p>
     <% } else { %> 
         <ul>
-            <% completedTasks.forEach(task => { %> 
-<li><%= task.title %> </li>
+            <% overDueTasks.forEach(task => { %> 
+<li><%= task.title %> - 
+Overdue by <%= Math.abs(task.daysUntilDue) %> day(s) 
+</li>
     <% }) %> 
             </ul> 
 <% } %>
+        </section>
 
+     
 </main> 
 </body>
 </html>

@@ -8,12 +8,18 @@
 <body>
 
 <%- include("partials/header") %> 
+<!-- Error flashes-->
+<% errors.forEach((error) => { %>
+<p role="alert"><%= typeof error === "string" ? error : error.msg %></p>
+    <% }) %> 
+
+    <!--Success flashes-->
+<% success.forEach((message) => { %> 
+<p role="status"><%= typeof message === "string" ? message : message.msg %> </p>
+<% }) %> 
 
     <h1>Tasks</h1> 
 <p> Welcome Back, <%=user.userName %>!</p> 
-
-
-
 <main>
 
 <form action="/tasks" method="POST"> 
@@ -28,8 +34,9 @@
     <option value="">General Task - no course</option> 
 
     <% courses.forEach(course => { %> 
-    <option value="<%= course._id %>"> 
-        <%= course.title %> - <%= course.semester %>
+    <option 
+    value="<%= course._id %>">
+     <%= course.title %> - <%= course.semester %>
     </option>
         
     <% }) %> 
@@ -47,19 +54,46 @@
         <ul>
             <% tasks.forEach(task => { %> 
             <li> 
+                <p> 
                 <%= task.title %> 
                 <% if (task.dueDate) { %> 
                 
                 - due <%= new Date(task.dueDate).toLocaleDateString() %> 
                 <% } %>
                 - <%= task.course ? task.course.title : "General Task" %> 
-            </li>
+                </p>
+
+                <details> 
+                    <summary> Edit Task </summary> 
+
+                <form action="/tasks/<%= task._id %>/edit" method="POST"> 
+                    <label for="task-title-<%= task._id %>">Task</label>
+                    <input id="task-title-<%= task._id %>" name="title" value="<%= task.title %>" required>
+
+                    <label for="task-date-<%= task._id %>">Due Date </label>
+                    <input id="task-date-<%= task._id %>" name="dueDate" type="date" value="<%= task.dueDate ? task.dueDate.toISOString().slice(0, 10) : '' %>">
+
+                    <label for="task-course-<%= task._id %>">Course</label>
+                    <select id="task-course-<%= task._id %>" name="course">
+                        <option value="" <%=task.course ? '' : "selected" %>> General Task; no course </option> 
+            <% courses.forEach(course => { %> 
+            <option value="<%= course._id %>"
+                <%= task.course && task.course._id.toString() === course._id.toString() ? "selected" : "" %>>
+                <%= course.title %> - <%= course.semester %> 
+            </option> 
+            <% }) %> 
+                    </select>
+            <button type="submit">Save changes </button>
+                </form>
+            </details> 
+           <form action ="/tasks/<%= task._id %>/delete" method = "POST" onsubmit="return confirm ('Are you sure you want to delete this task?')">
+                <button type="submit">Delete task</button>
+            </form> 
+        </li>
+            
       <%   }) %> 
     </ul>
    <%  } %> 
-
-
-    
 </main> 
 </body>
 </html>
