@@ -15,6 +15,6 @@ router.get('/auth/google/calendar', ensureAuth, authController.startGoogleCalend
 router.get('/auth/google/callback', ensureAuth, authController.googleCalendarCallback)
 router.post('/signin', ensureGuest, authController.postLogin)
 router.post('/signup', ensureGuest, authController.postSignup)
-router.post('/logout', ensureAuth, ensureGuest, authController.logout)
+router.post('/logout', ensureAuth, authController.logout)
 
 module.exports = router;
