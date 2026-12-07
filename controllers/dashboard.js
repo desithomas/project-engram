@@ -1,4 +1,4 @@
-exports.getDashboard = (req, res) => {
+exports.getDashboard = async (req, res) => {
     res.render("dashboard", {
         title: "Dashboard", 
         user: req.user,

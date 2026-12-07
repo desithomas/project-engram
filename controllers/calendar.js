@@ -14,6 +14,7 @@ exports.getCalendar = (req, res, next) => {
 }
 
 exports.savePublicCalendarId = async (req, res, next) => {
+    
     const calendarId = typeof req.body.publicGoogleCalendarId === "string" ? req.body.publicGoogleCalendarId.trim() : ""
 
     if (!calendarId) {
