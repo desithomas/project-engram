@@ -6,9 +6,11 @@
     <title><%= title %> </title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body data-color-theme="dark">
    <!-- STANDARD JS -->
     <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/all/global.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/google-calendar@7.1.5/global.js"></script>
 
     <!-- THEME JS -->
     <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/themes/monarch/global.js'></script>
@@ -17,22 +19,22 @@
     <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/skeleton.styles.js'></script>
     <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/themes/monarch/theme.styles.js'></script>
     <link href='https://cdn.jsdelivr.net/npm/@fullcalendar/web-component@7.1.5/themes/monarch/palettes/green.css' rel='stylesheet' />
-  </head>
-  <body>
+  
+  
     <%- include('partials/header') %> 
 <main>
     <h1>Calendar</h1>
 
-    <% errors.forEach((message) => { %> 
-    <p> role="alert"><%= error %></p> 
+    <% errors.forEach((error) => { %> 
+    <p role="alert"><%= error %></p> 
     <% }) %> 
     <% success.forEach((message) => { %> 
-    <p> role="status"><%= message %></p> 
+    <p role="status"><%= message %></p> 
     <% }) %> 
 
     <form action="/calendar/public-id" method="POST"> 
         <label for="publicGoogleCalendarId"> Public Calendar Id </label>
-        <input id="publicGoogleCalendar" name="publicGoogleCalendarId type='text" value='<%= publicGoogleCalendarId %>' required>
+        <input id="publicGoogleCalendarId" name="publicGoogleCalendarId" type='text' value="<%= publicGoogleCalendarId %>" required>
 
         <button type="submit">Save Calendar ID</button> 
     </form> 
@@ -44,6 +46,7 @@
         const calendarElement = document.querySelector('#engram-calendar') 
         
         calendarElement.options = {
+            colorScheme: "dark",
             initialView: "dayGridMonth", 
             headerToolbar: {
                 left: "prev, next today", 
@@ -56,6 +59,7 @@
             events: {
                 googleCalendarId: calendarElement.dataset.calendarId
             }
+
         }
         </script>
         <% } %> 

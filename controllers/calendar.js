@@ -17,7 +17,8 @@ exports.savePublicCalendarId = async (req, res, next) => {
     const calendarId = typeof req.body.publicGoogleCalendarId === "string" ? req.body.publicGoogleCalendarId.trim() : ""
 
     if (!calendarId) {
-        return req.flash("errors", "Enter a Google Calendar ID, pretty, pretty please. You need it.")
+        req.flash("errors", "Enter a Google Calendar ID, pretty, pretty please. You need it.")
+        return res.redirect("/calendar")
     }
 
     try { 
