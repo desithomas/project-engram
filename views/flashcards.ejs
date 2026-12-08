@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %>  </title>
+</head>
+<body>
+    <%- include("partials/header") %> 
+
+    <main>
+        <h1>Flashcards</h1>
+
+        <% if (errors.length) { %> 
+        
+        <% errors.forEach(error => { %> 
+        <p role="alert"><%= error %></p>
+    <% }) %> 
+<% } %> 
+
+<% if (success.length) { %>
+    <% success.forEach(message => { %> 
+    <p role="status"><%= message %></p> 
+<% }) %>
+<% } %> 
+
+<h2>Your courses </h2> 
+<% if (courses.length === 0) { %> 
+<p>There are no listed courses yet.</p>
+<% } else { %> 
+    <ul> 
+        <% courses.forEach(course => { %> <li>
+            <%= course.title %> - <%= course.semester %></li> 
+        <% }) %>
+    </ul> 
+
+<% } %> 
+
+<h2>Your flashcards </h2> 
+<% if (flashcards.length === 0) { %> 
+<p> No flashcards have been created yet.</p>
+<% } else {%> 
+    <% flashcards.forEach(card => { %> 
+    <article> 
+        <h3><%= card.question %></h3>
+    <p>Answer: <%= card.answer %></p>
+<p>Course: <%= card.course ? card.course.title : "Course is not available." %> </p>
+</article>
+<% }) %>
+    <% } %>
+    </main>
+</body>
+</html>

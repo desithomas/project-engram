@@ -18,7 +18,8 @@ const coursesRoutes = require('./routes/courses')
 const tasksRoutes = require("./routes/tasks")
 const authRoutes = require("./routes/auth")
 const assignmentsRoutes = require("./routes/assignments")
-
+const quizzesRoutes = require('./routes/quizzes')
+const flashcardsRoutes = require('./routes/flashcards')
 
 const methodOverride = require("method-override");
 
@@ -80,6 +81,8 @@ app.use('/courses', coursesRoutes)
 app.use('/tasks', tasksRoutes)
 app.use('/', authRoutes)
 app.use('/assignments', assignmentsRoutes)
+app.use('/quizzes', quizzesRoutes)
+app.use('/flashcards', flashcardsRoutes)
 
 app.listen(PORT, () => {
     console.log(`Engram is running on port ${PORT}`)
