@@ -9,19 +9,20 @@
 <body>
 
 <%- include("partials/header") %> 
-<!-- Error flashes-->
-<% errors.forEach((error) => { %>
-<p role="alert"><%= typeof error === "string" ? error : error.msg %></p>
-    <% }) %> 
 
-    <!--Success flashes-->
-<% success.forEach((message) => { %> 
-<p role="status"><%= typeof message === "string" ? message : message.msg %> </p>
-<% }) %> 
-
-    <h1>Tasks</h1> 
-<p> Welcome Back, <%=user.userName %>!</p> 
 <main>
+    <h1>Tasks</h1>
+    <p>Welcome back, <%= user.userName %>!</p>
+
+    <!-- Error flashes -->
+    <% errors.forEach((error) => { %>
+        <p role="alert"><%= typeof error === "string" ? error : error.msg %></p>
+    <% }) %>
+
+    <!-- Success flashes -->
+    <% success.forEach((message) => { %>
+        <p role="status"><%= typeof message === "string" ? message : message.msg %></p>
+    <% }) %>
 
 <form action="/tasks" method="POST"> 
     <label for="title">Task</label> 
@@ -52,9 +53,9 @@
     <p>No tasks have been created yet. Add one to start! </p>
 
     <% } else { %> 
-        <ul>
+        <ul class="task-list">
             <% tasks.forEach(task => { %> 
-            <li> 
+            <li class="task-card">
                 <p> 
                 <%= task.title %> 
                 <% if (task.dueDate) { %> 

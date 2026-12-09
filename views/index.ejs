@@ -13,8 +13,14 @@
 <main class="landing-page">
     <h1>Plan your semester in one place</h1>
     <p>
-        Engram brings your courses, assignments, tasks, and flashcards together
-        so you can spend less time switching tools and more time studying.
+        Engram is a study-planning workspace for students. Organize your courses,
+        plan around deadlines, manage everyday tasks, and create course-linked
+        flashcards without switching between several apps.
+    </p>
+    <p>
+        Start by adding your courses, then connect assignments and tasks to the
+        classes they belong to. Use your dashboard to see what is coming up and
+        flashcards to review what you are learning.
     </p>
 
     <% if (currentUser) { %>
@@ -27,14 +33,30 @@
     <% } %>
 </main>
 
-<section aria-labelledby="engram-features">
-    <h2 id="engram-features">A study workspace built around your courses</h2>
-    <ul>
-        <li><strong>Courses:</strong> organize your semester and the work connected to each class.</li>
-        <li><strong>Assignments:</strong> track due dates, progress, instructions, and attached files.</li>
-        <li><strong>Tasks:</strong> keep course-related and general to-dos in one list.</li>
-        <li><strong>Flashcards:</strong> create and review course-linked study cards.</li>
-        <li><strong>Dashboard:</strong> see current, completed, and overdue work at a glance.</li>
+<section class="feature-section" aria-labelledby="engram-features">
+    <h2 id="engram-features">Everything for your semester, together</h2>
+    <p>Keep the details of your schoolwork organized in one simple workspace.</p>
+    <ul class="feature-list">
+        <li class="feature-card">
+            <h3>Courses</h3>
+            <p>Organize your semester and connect schoolwork to each class.</p>
+        </li>
+        <li class="feature-card">
+            <h3>Assignments</h3>
+            <p>Track due dates, progress, instructions, and attached files.</p>
+        </li>
+        <li class="feature-card">
+            <h3>Tasks</h3>
+            <p>Keep course-related and general to-dos in one place.</p>
+        </li>
+        <li class="feature-card">
+            <h3>Flashcards</h3>
+            <p>Create course-linked cards to review what you are learning.</p>
+        </li>
+        <li class="feature-card">
+            <h3>Dashboard</h3>
+            <p>See current, completed, and overdue work at a glance.</p>
+        </li>
     </ul>
 </section>
 

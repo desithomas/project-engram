@@ -34,12 +34,12 @@
 
             <button type="submit">Add course</button>
         </form>
-    </main>
-        <% if (courses.length === 0) { %> 
-        <p>No courses have been added yet. </p> 
+        <% if (courses.length === 0) { %>
+        <p>No courses have been added yet.</p>
         <% } else { %> 
-    <% courses.forEach(course => { %> 
-    <section>
+        <div class="course-list">
+        <% courses.forEach(course => { %>
+    <section class="course-card">
         <h2><%= course.title %></h2> 
         <p><%= course.semester %> </p> 
 
@@ -82,8 +82,10 @@
     <button type="submit">Delete course</button>
 </form>
     </section>
-    <% }) %> 
+    <% }) %>
+    </div>
     <% } %> 
+</main>
  
 </body>
 </html>

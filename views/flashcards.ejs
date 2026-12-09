@@ -72,8 +72,9 @@
 <% if (flashcards.length === 0) { %> 
 <p> No flashcards have been created yet.</p>
 <% } else {%> 
+    <div class="flashcard-list">
     <% flashcards.forEach(card => { %> 
-    <article >
+    <article class="flashcard-card">
        <details class="flip-flashcard">
         <summary class="inside-flashcard">
             <span class="front-flashcard"> 
@@ -127,6 +128,7 @@
 </form>
 </article>
 <% }) %>
+    </div>
     <% } %>
     </main>
 </body>
