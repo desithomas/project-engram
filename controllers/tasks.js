@@ -65,6 +65,8 @@ await Task.create({
     course: course? course._id : null,
 })
 
+console.log("[tasks] Task created.")
+req.flash("success", "Task created.")
 res.redirect("/tasks")
 }
 
@@ -88,6 +90,7 @@ if(!task) {
 }
 
 req.flash("success", "Task marked complete.")
+console.log("[tasks] Task marked complete.")
 res.redirect("/dashboard")
 }
 
@@ -141,6 +144,7 @@ if (!task) {
 }
 
 req.flash('success', 'Task updated')
+console.log("[tasks] Task updated.")
 return res.redirect('/tasks')
 }
 
@@ -160,5 +164,6 @@ if (!task) {
 }
 
 req.flash("success", "Task deleted.")
+console.log("[tasks] Task deleted.")
 return res.redirect('/tasks')
 }

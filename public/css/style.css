@@ -1,5 +1,3 @@
-/*Replace this css, this is just for the demo page for technical*/ 
-
 * {
     box-sizing: border-box;
 }
@@ -7,16 +5,35 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #242938;
+    background: #f8f6f1;
+    color: #323031;
 }
 
+/* Coolors palette for the heading */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1rem 2rem;
-    background: white;
+    background: #084c61;
+    color: white;
+    border-bottom: 4px solid #ffc857;
+    border-radius: 0 0 12px 12px;
+}
+
+header > a,
+header nav a {
+    color: white;
+    padding: 0.5rem 0.75rem;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+
+/*pseudo classes from ANki */
+header nav a:hover,
+header > a:hover {
+    background: #177e89;
 }
 
 header nav {
@@ -29,50 +46,132 @@ header nav form {
     margin: 0;
 }
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+a {
+    color: #084c61;
+}
+
+a:hover {
+    color: #db3a34;
+}
+
 main {
     max-width: 900px;
     margin: 2rem auto;
     padding: 0 1rem;
 }
 
-.assignment-form,
-.assignment-list {
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+main > form,
+.signin-form,
+main > section,
+main article,
+.landing-page,
+.dashboard-summary {
+    margin: 1rem auto;
+    padding: 1.25rem;
     background: white;
-    border: 1px solid #dfe3ed;
+    border: 1px solid #d9e3e3;
     border-radius: 12px;
 }
 
-.assignment-form {
+body > section {
+    max-width: 900px;
+    margin: 1rem auto;
+    padding: 1.25rem;
+    background: white;
+    border: 1px solid #d9e3e3;
+    border-radius: 12px;
+}
+
+.signin-form {
+    width: 90%;
+    max-width: 900px;
+}
+
+.signin-form,
+main > form,
+details form,
+body > section form {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+}
+
+main > form button,
+.signin-form button,
+details form button,
+body > section form button {
+    align-self: flex-start;
+}
+
+.landing-page {
+    border-top: 5px solid #177e89;
 }
 
 .assignment-form label {
     font-weight: bold;
 }
 
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.65rem;
+    border: 1px solid #d9e3e3;
+    border-radius: 8px;
+    color: #323031;
+    background: white;
+}
+
 .assignment-form input,
 .assignment-form select,
 .assignment-form textarea {
-    width: 100%;
     padding: 0.7rem;
-    border: 1px solid #c8ceda;
-    border-radius: 6px;
     font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button,
+.sign-in-button,
+.sign-up-button {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 8px;
+    background: #177e89;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.sign-in-button:hover {
+    background: #084c61;
+    color: white;
+}
+
+.sign-up-button {
+    background: #db3a34;
+}
+
+.sign-up-button:hover {
+    background: #084c61;
+    color: white;
 }
 
 .assignment-form button {
     align-self: flex-start;
-    padding: 0.7rem 1rem;
-    border: 0;
-    border-radius: 6px;
-    background: #5356c9;
-    color: white;
     font: inherit;
-    cursor: pointer;
 }
 
 .assignment-list {
@@ -86,12 +185,110 @@ main {
     flex-basis: 100%;
 }
 
-.assignment-card {
+.assignmentCard {
     flex: 1 1 260px;
     padding: 1rem;
-    border: 1px solid #dfe3ed;
+    border: 1px solid #d9e3e3;
+    border-radius: 12px;
+    background: #f8f6f1;
+}
+
+.dashboard-summary ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard-summary li a {
+    display: inline-block;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #d9e3e3;
     border-radius: 8px;
-    background: #fafbff;
+    background: #f8f6f1;
+    text-decoration: none;
+}
+
+details {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #d9e3e3;
+    border-radius: 10px;
+    background: white;
+}
+
+summary {
+    cursor: pointer;
+}
+
+[role="alert"] {
+    padding: 0.75rem;
+    border: 1px solid #db3a34;
+    border-radius: 8px;
+    background: #fff0ef;
+}
+
+[role="status"] {
+    padding: 0.75rem;
+    border: 1px solid #177e89;
+    border-radius: 8px;
+    background: #eaf5f3;
+}
+
+.flip-flashcard {
+    margin: 1rem 0;
+    padding: 0; 
+    border: 0;
+    border-radius: 0;
+    perspective: 1000px;
+}
+
+.inside-flashcard {
+    position: relative; 
+    display: block;
+    height: 16rem;
+    cursor: pointer;
+    list-style: none;
+    transform-style: preserve-3d; 
+    transition: transform 0.6s;
+}
+
+.inside-flashcard::-webkit-details-marker {
+display: none;
+}
+
+.front-flashcard, .back-flashcard {
+    position: absolute; 
+    top: 0; 
+    right: 0; 
+    bottom: 0; 
+    left: 0; 
+    left: 0; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+    gap: 0.75rem; 
+    overflow-y: auto;
+    padding: 1.25rem;
+    border: 1px solid #d9e3e3; 
+    border-radius: 12px; 
+    background-color: rgba(255, 200, 87, 0.25);
+    backface-visibility: hidden;
+}
+
+.back-flashcard {
+    transform: rotateY(180deg);
+}
+
+.flip-flashcard:hover .inside-flashcard, .flip-flashcard[open] .inside-flashcard {
+    transform: rotateY(180deg)
+}
+
+/* This yellow outline for user focus */
+:focus {
+    outline: 3px solid #ffc857;
+    outline-offset: 2px;
 }
 
 @media (max-width: 600px) {

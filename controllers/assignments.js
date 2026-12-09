@@ -18,6 +18,13 @@ const assignmentTypes = new Set([
 ])
 
 const energyLevels = new Set(["low", "medium", "high"])
+const assignmentStatuses = new Set([
+    "not started",
+    "in progress",
+    "completed",
+    "overdue",
+    "abandoned",
+])
 const imageExtensions = new Set([".png", ".jpg", ".jpeg", ".heic"])
 
 async function uploadAssignmentFile(file) {
@@ -124,7 +131,7 @@ exports.createAssignment = async (req, res) => {
         }
 
         if (energyLevel && !energyLevels.has(energyLevel)){
-            req.flash("errors", "Please choose a valid energy level (though all energy levels are valid)")
+            req.flash("errors", "Please choose a valid energy level.")
             return res.redirect("/assignments")
         }
 
@@ -142,6 +149,7 @@ exports.createAssignment = async (req, res) => {
             instructions: req.body.instructions?.trim(), 
             files: uploadedFiles,
         })
+        console.log("[assignments] Assignment created.")
         req.flash("success", "Assignment saved.")
         res.redirect("/assignments")
     } catch (error) {
@@ -155,6 +163,150 @@ exports.createAssignment = async (req, res) => {
     } finally {
         await removeTempFiles(tempFiles)
     }
+}
+
+exports.updateAssignment = async (req, res) => {
+    const assignmentId = req.params.assignmentId
+
+    if (!mongoose.isValidObjectId(assignmentId)) {
+        console.log("[assignments] Unable to update because the assignment id was invalid.")
+        return res.sendStatus(404)
+    }
+
+    const title = req.body.title?.trim()
+    const courseId = req.body.course?.trim()
+    const dueDateInput = req.body.dueDate?.trim()
+    const estimatedHoursInput = req.body.estimatedCompletionTimeHours
+    const estimatedHours = Number(estimatedHoursInput)
+    const assignmentType = req.body.assignmentType?.trim()
+    const energyLevel = req.body.energyLevel?.trim()
+    const status = req.body.status?.trim()
+    const instructions = req.body.instructions?.trim()
+
+    if (
+        !title ||
+        !dueDateInput ||
+        estimatedHoursInput === undefined ||
+        estimatedHoursInput === "" ||
+        !Number.isFinite(estimatedHours) ||
+        estimatedHours < 0
+    ) {
+        req.flash("errors", "Enter a title, due date, and a valid estimated completion time.")
+        return res.redirect("/assignments")
+    }
+
+    const dueDate = new Date(dueDateInput)
+    if (Number.isNaN(dueDate.getTime())) {
+        req.flash("errors", "Enter a valid due date.")
+        return res.redirect("/assignments")
+    }
+
+    if (!courseId || !mongoose.isValidObjectId(courseId)) {
+        req.flash("errors", "Select a valid course.")
+        return res.redirect("/assignments")
+    }
+
+    if (assignmentType && !assignmentTypes.has(assignmentType)) {
+        req.flash("errors", "Please choose a valid assignment type.")
+        return res.redirect("/assignments")
+    }
+
+    if (energyLevel && !energyLevels.has(energyLevel)) {
+        req.flash("errors", "Please choose a valid energy level.")
+        return res.redirect("/assignments")
+    }
+
+    if (!assignmentStatuses.has(status)) {
+        req.flash("errors", "Please choose a valid assignment status.")
+        return res.redirect("/assignments")
+    }
+
+    const course = await Course.findOne({
+        _id: courseId,
+        user: req.user._id,
+    }).select("_id")
+
+    if (!course) {
+        req.flash("errors", "Unable to find the selected course.")
+        return res.redirect("/assignments")
+    }
+
+    const assignment = await Assignment.findOne({
+        _id: assignmentId,
+        user: req.user._id,
+    })
+
+    if (!assignment) {
+        console.log("[assignments] Unable to update because the assignment was not found for this user.")
+        return res.sendStatus(404)
+    }
+
+    assignment.title = title
+    assignment.assignmentType = assignmentType || undefined
+    assignment.dueDate = dueDate
+    assignment.estimatedCompletionTimeHours = estimatedHours
+    assignment.energyLevel = energyLevel || undefined
+    assignment.status = status
+    assignment.instructions = instructions
+    assignment.course = course._id
+
+    await assignment.save()
+
+    console.log("[assignments] Assignment updated.")
+    req.flash("success", "Assignment updated.")
+    res.redirect("/assignments")
+}
+
+exports.deleteAssignment = async (req, res) => {
+    const assignmentId = req.params.assignmentId
+
+    if (!mongoose.isValidObjectId(assignmentId)) {
+        console.log("[assignments] Unable to delete because the assignment id was invalid.")
+        return res.sendStatus(404)
+    }
+
+    const assignment = await Assignment.findOne({
+        _id: assignmentId,
+        user: req.user._id,
+    })
+
+    if (!assignment) {
+        console.log("[assignments] Unable to delete because the assignment was not found for this user.")
+        return res.sendStatus(404)
+    }
+
+    for (const file of assignment.files) {
+        try {
+            const result = await cloudinary.uploader.destroy(file.publicId, {
+                resource_type: file.resourceType,
+                type: "authenticated",
+            })
+
+            if (result.result !== "ok" && result.result !== "not found") {
+                console.error("[assignments] Cloudinary did not confirm file deletion.", result.result)
+                req.flash("errors", "The assignment was not deleted because an attached file could not be removed. Please try again.")
+                return res.redirect("/assignments")
+            }
+        } catch (error) {
+            console.error("[assignments] Unable to delete an attached file from Cloudinary.", error)
+            req.flash("errors", "The assignment was not deleted because an attached file could not be removed. Please try again.")
+            return res.redirect("/assignments")
+        }
+    }
+
+    const deletedAssignment = await Assignment.findOneAndDelete({
+        _id: assignmentId,
+        user: req.user._id,
+    })
+
+    if (!deletedAssignment) {
+        console.log("[assignments] Unable to delete because the assignment was no longer found.")
+        return res.sendStatus(404)
+    }
+
+    console.log("[assignments] Assignment deleted.")
+    req.flash("success", "Assignment and attached files deleted.")
+    res.redirect("/assignments")
 }
 
 
@@ -216,5 +368,6 @@ exports.completeAssignment = async (req, res) => {
         return res.sendStatus(404)
     }
     req.flash("success", "Assignment marked complete.")
+    console.log("[assignments] Assignment marked complete.")
     res.redirect('/dashboard')
 }

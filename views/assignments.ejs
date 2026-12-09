@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %> </title>
-    <link rel="stylesheet" href="/css/style.css"
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <%- include("partials/header") %> 
@@ -13,10 +13,20 @@
 <main>
 
 
-    <h1>Assignment</h1>
-    <p> Keep track of assignments,  deadlines, and progress.</p> 
+    <h1>Assignments</h1>
+    <p>Keep track of assignments, deadlines, and progress.</p>
 
-    <form class= "assignment-form" action="/assignments" method="POST" enctype="multipart/form-data">
+    <% errors.forEach(error => { %>
+        <p role="alert"><%= typeof error === "string" ? error : error.msg %></p>
+    <% }) %>
+    <% success.forEach(message => { %>
+        <p role="status"><%= typeof message === "string" ? message : message.msg %></p>
+    <% }) %>
+
+    <% if (courses.length === 0) { %>
+        <p>Add a course before creating an assignment.</p>
+    <% } else { %>
+    <form class="assignment-form" action="/assignments" method="POST" enctype="multipart/form-data">
     <label for="title">Assignment Name</label> 
     <input id="title" name="title" type="text" placeholder="Example: Data Story 2: AirBNB" required>
 
@@ -71,6 +81,7 @@
     <p> You can upload up to 6 files, current file size limit is 10mb </p> 
     <button type="submit">Save Assignment</button> 
     </form> 
+    <% } %>
 
     <section class="assignment-list"> 
         <h2> Your assignment</h2> 
@@ -88,20 +99,115 @@
         : "Course unavailable" %> 
             </p> 
         
-        <p> Due: <%= new Date(assignment.dueDate).toLocaleDateString() %> </p>
-        <p> Status: <%=assignment.status %></p>
+        <p>Due: <%= new Date(assignment.dueDate).toLocaleDateString() %></p>
+        <p>Status: <%= assignment.status %></p>
     
     <% if (assignment.files.length > 0)  { %> 
     <h4> Attached files </h4> 
 <ul> 
     <% assignment.files.forEach(file => { %> 
-    <li><a href="/assignments/<%= assignment._id %>/files/<%= file._id %> "> 
+    <li><a href="/assignments/<%= assignment._id %>/files/<%= file._id %>">
         <%= file.originalName %>
     </a> 
 </li>
 <% }) %> 
     </ul> 
 <% } %> 
+
+            <details>
+                <summary>Edit assignment</summary>
+                <form action="/assignments/<%= assignment._id %>" method="POST">
+                    <input type="hidden" name="_method" value="PUT">
+
+                    <label for="assignment-title-<%= assignment._id %>">Assignment name</label>
+                    <input
+                        id="assignment-title-<%= assignment._id %>"
+                        name="title"
+                        value="<%= assignment.title %>"
+                        required
+                    >
+
+                    <label for="assignment-course-<%= assignment._id %>">Course</label>
+                    <select id="assignment-course-<%= assignment._id %>" name="course" required>
+                        <option value="" disabled <%= assignment.course ? "" : "selected" %>>Select a course</option>
+                        <% courses.forEach(course => { %>
+                            <option
+                                value="<%= course._id %>"
+                                <%= assignment.course && String(assignment.course._id) === String(course._id) ? "selected" : "" %>
+                            >
+                                <%= course.title %> - <%= course.semester %>
+                            </option>
+                        <% }) %>
+                    </select>
+
+                    <label for="assignment-type-<%= assignment._id %>">Type of assignment</label>
+                    <select id="assignment-type-<%= assignment._id %>" name="assignmentType">
+                        <option value="">Select an assignment type</option>
+                        <option value="homework" <%= assignment.assignmentType === "homework" ? "selected" : "" %>>Homework</option>
+                        <option value="project" <%= assignment.assignmentType === "project" ? "selected" : "" %>>Project</option>
+                        <option value="extraCredit" <%= assignment.assignmentType === "extraCredit" ? "selected" : "" %>>Extra credit</option>
+                        <option value="finalProject" <%= assignment.assignmentType === "finalProject" ? "selected" : "" %>>Final project</option>
+                        <option value="optionalAssignment" <%= assignment.assignmentType === "optionalAssignment" ? "selected" : "" %>>Optional assignment</option>
+                        <option value="testExam" <%= assignment.assignmentType === "testExam" ? "selected" : "" %>>Test or exam</option>
+                    </select>
+
+                    <label for="assignment-due-date-<%= assignment._id %>">Due date</label>
+                    <input
+                        id="assignment-due-date-<%= assignment._id %>"
+                        name="dueDate"
+                        type="date"
+                        value="<%= new Date(assignment.dueDate).toISOString().slice(0, 10) %>"
+                        required
+                    >
+
+                    <label for="assignment-estimated-hours-<%= assignment._id %>">Estimated time (hours)</label>
+                    <input
+                        id="assignment-estimated-hours-<%= assignment._id %>"
+                        name="estimatedCompletionTimeHours"
+                        type="number"
+                        min="0"
+                        step="0.5"
+                        value="<%= assignment.estimatedCompletionTimeHours %>"
+                        required
+                    >
+
+                    <label for="assignment-energy-<%= assignment._id %>">Energy reserves</label>
+                    <select id="assignment-energy-<%= assignment._id %>" name="energyLevel">
+                        <option value="">Choose an energy level</option>
+                        <option value="low" <%= assignment.energyLevel === "low" ? "selected" : "" %>>Low</option>
+                        <option value="medium" <%= assignment.energyLevel === "medium" ? "selected" : "" %>>Medium</option>
+                        <option value="high" <%= assignment.energyLevel === "high" ? "selected" : "" %>>High</option>
+                    </select>
+
+                    <label for="assignment-status-<%= assignment._id %>">Status</label>
+                    <select id="assignment-status-<%= assignment._id %>" name="status" required>
+                        <option value="not started" <%= assignment.status === "not started" ? "selected" : "" %>>Not started</option>
+                        <option value="in progress" <%= assignment.status === "in progress" ? "selected" : "" %>>In progress</option>
+                        <option value="completed" <%= assignment.status === "completed" ? "selected" : "" %>>Completed</option>
+                        <option value="overdue" <%= assignment.status === "overdue" ? "selected" : "" %>>Overdue</option>
+                        <option value="abandoned" <%= assignment.status === "abandoned" ? "selected" : "" %>>Abandoned</option>
+                    </select>
+
+                    <label for="assignment-instructions-<%= assignment._id %>">Instructions</label>
+                    <textarea
+                        id="assignment-instructions-<%= assignment._id %>"
+                        name="instructions"
+                        rows="4"
+                    ><%= assignment.instructions || "" %></textarea>
+
+                    <p>Saving these changes keeps the attached files.</p>
+                    <button type="submit">Save changes</button>
+                </form>
+            </details>
+
+            <form
+                action="/assignments/<%= assignment._id %>"
+                method="POST"
+                onsubmit="return confirm('Delete this assignment and its attached files?')"
+            >
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit">Delete assignment</button>
+            </form>
             </article>
           <%   }) %> 
             

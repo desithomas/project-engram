@@ -10,5 +10,18 @@
  router.get("/", ensureAuth, coursesController.getCourses) 
  router.post('/', ensureAuth, coursesController.createCourse)
  
- 
+router.put('/:courseId', (req, res, next) => {
+    console.log('[courses] PUT /courses/:courseId matched'); next()
+}, ensureAuth, coursesController.updateCourse)
+
+router.delete(
+    '/:courseId',
+    (req, res, next) => {
+        console.log('[courses] DELETE /courses/:courseId matched')
+        next()
+    },
+    ensureAuth,
+    coursesController.deleteCourse
+)
+
  module.exports = router;

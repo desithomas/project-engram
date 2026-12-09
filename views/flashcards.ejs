@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %>  </title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <%- include("partials/header") %> 
@@ -24,6 +25,7 @@
 <% }) %>
 <% } %> 
 
+<!--The courses for the flashcards-->
 <h2>Your courses </h2> 
 <% if (courses.length === 0) { %> 
 <p>There are no listed courses yet.</p>
@@ -37,6 +39,7 @@
 <% } %> 
 <!-- form to send data to the POST route-->
 
+<!-- Student makes flashcards-->
 <h2>Create a flashcard</h2>
 
 <% if (courses.length === 0) { %> 
@@ -64,16 +67,64 @@
 <% } %> 
 
 
-
+<!-- Show the student their flashcards-->
 <h2>Your flashcards </h2> 
 <% if (flashcards.length === 0) { %> 
 <p> No flashcards have been created yet.</p>
 <% } else {%> 
     <% flashcards.forEach(card => { %> 
-    <article> 
-        <h3><%= card.question %></h3>
-    <p>Answer: <%= card.answer %></p>
-<p>Course: <%= card.course ? card.course.title : "Course is not available." %> </p>
+    <article >
+       <details class="flip-flashcard">
+        <summary class="inside-flashcard">
+            <span class="front-flashcard"> 
+                <strong>Question</strong>
+                <span><%= card.question %></span>
+                <span>Click to see answer</span>
+            </span>
+        
+
+        <span class="back-flashcard">
+            <strong>Answer</strong>
+            <span><%= card.answer %> </span>
+            <span>Course: <%= card.course ? card.course.title : "Course is not available." %></span>
+            <span>Click to see the question</span>
+        </span>
+    </summary>
+</details>
+
+
+<!--Edit flashcards -->
+<details>
+    <summary>Edit flashcard</summary>
+
+    <form action="/flashcards/<%= card._id %>" method="POST">
+        <input type="hidden" name="_method" value="PUT">
+
+        <label for="edit-question-<%= card._id %>">Question</label>
+        <textarea  id="edit-question-<%= card._id %>"name="question" required>
+            <%= card.question %></textarea>
+
+            <label for="edit-answer-<%= card._id %>">Answer</label>
+            <textarea id="edit-answer-<%= card._id %>" name="answer" required><%= card.answer %></textarea>
+
+        <label for="edit-course-<%= card._id %>">Edit Course</label>
+        <select id="edit-course-<%= card._id %>" name="courseId" required>
+            <% courses.forEach(course => { %>
+                <option value="<%= course._id %>"
+                    <%= card.course && String(card.course._id) === String(course._id) ? "selected" : "" %>>
+                    <%= course.title %> - <%= course.semester %>
+                </option>
+         <%   }) %>
+        </select>
+        <button type="submit">Save Changes</button>
+    </form>
+</details>
+ 
+<form action="/flashcards/<%=card._id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this flashcard?')">
+
+    <input type="hidden" name="_method" value="DELETE">
+    <button type="submit">Delete</button>
+</form>
 </article>
 <% }) %>
     <% } %>

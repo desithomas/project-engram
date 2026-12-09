@@ -40,11 +40,15 @@ app.use(express.static("public"))
 app.use(express.urlencoded({ extended: true}))
 app.use(express.json())
 
+
+//Use forms for put / deletez
+app.use(methodOverride((req, res) => req.body?._method));
+
+
+
 //Logging
 app.use(logger("dev"));
 
-//Use forms for put / deletez
-app.use(methodOverride("_method"));
 
 const PORT  = process.env.PORT || 9000
 

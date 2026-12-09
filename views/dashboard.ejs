@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %> </title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
@@ -20,14 +21,26 @@
     <h1>Dashboard</h1> 
 <p> Welcome Back, <%=user.userName %>!</p> 
 
-<form action="/logout" method="POST"> 
-    <button type="submit">Logout</button> 
-</form> 
-
 <main>
+        <nav aria-label="Dashboard quick links">
+            <a href="/assignments">Manage assignments</a>
+            <a href="/tasks">Manage tasks</a>
+            <a href="/courses">Manage courses</a>
+            <a href="/flashcards">Study flashcards</a>
+        </nav>
+
+        <section class="dashboard-summary" aria-label="Academic work summary">
+            <h2>At a glance</h2>
+            <ul>
+                <li><a href="#current">Current: <%= summary.current %></a></li>
+                <li><a href="#overdue">Overdue: <%= summary.overdue %></a></li>
+                <li><a href="#completed">Completed: <%= summary.completed %></a></li>
+            </ul>
+        </section>
+
     <section> 
 <!--Current Assignments section -->
-<h2>Current</h2> 
+    <h2 id="current">Current</h2> 
 <h3>Your Assignments</h3> 
 <% if (currentAssignments.length === 0) { %> 
     <p>No current assignments.</p>
@@ -70,6 +83,9 @@
             <% } else { %> 
             Due in <%= task.daysUntilDue %> day(s)
         <% } %> 
+        <form action="/tasks/<%= task._id %>/complete" method="POST">
+            <button type="submit">Mark complete</button>
+        </form>
         </li> 
         
      <%   }) %> 
@@ -78,7 +94,7 @@
 </section> 
 
    <!--Completed Section-->
-        <h2>Completed</h2> 
+        <h2 id="completed">Completed</h2> 
         <h3>Assignments</h3> 
         <% if (completedAssignments.length === 0) { %> 
         <p> No assignments have been completed (yet). </p> 
@@ -107,7 +123,7 @@
 
 <!--OverDue Section-->
 <section> 
-<h2>Overdue</h2>
+<h2 id="overdue">Overdue</h2>
 <h3>Assignments </h3>
 <% if (overDueAssignments.length === 0) { %> 
     <p>No overdue assignments.</p>
@@ -137,6 +153,9 @@
             <% overDueTasks.forEach(task => { %> 
 <li><%= task.title %> - 
 Overdue by <%= Math.abs(task.daysUntilDue) %> day(s) 
+<form action="/tasks/<%= task._id %>/complete" method="POST">
+    <button type="submit">Mark complete</button>
+</form>
 </li>
     <% }) %> 
             </ul> 

@@ -1,8 +1,27 @@
 
-<%- include("partials/header") %> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%- include("partials/header") %>
     
     <main>
         <h1>Courses</h1>
+
+        <% errors.forEach(error => { %>
+        <p role="alert"><%= error %></p>
+    <% }) %>
+
+              <% success.forEach(message => { %>
+        <p role="status"><%= message %></p>
+    <% }) %>
+
+
         <p>Welcome, <%= user.userName %> </p> 
         <a href="/dashboard">Return to dashboard</a> 
 
@@ -38,9 +57,30 @@
             </li>
             <% }) %> 
         </ul>
+         <%   } %>
 
 
-         <%   } %> 
+
+         <form action="/courses/<%= course._id %>" method="POST">
+            <input type="hidden" name="_method" value="PUT">
+
+            <label for="course-title-<%= course._id %>">Course name</label>
+            <input id="course-title-<%= course._id %>" name="title" value="<%= course.title %>" required>
+
+            <label for="course-semester-<%= course._id %>">Semester</label>
+
+            <input id="course-semester-<%= course._id %>" name="semester" value="<%= course.semester %>" required>
+
+            <button type="submit">Save changes</button>
+         </form>
+
+
+         <form action="/courses/<%= course._id %>"
+    method="POST" onsubmit="return confirm('Confirm that you wish to delete this course.')"
+>
+    <input type="hidden" name="_method" value="DELETE">
+    <button type="submit">Delete course</button>
+</form>
     </section>
     <% }) %> 
     <% } %> 

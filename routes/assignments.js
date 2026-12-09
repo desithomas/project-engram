@@ -8,6 +8,9 @@
  router.get("/:assignmentId/files/:fileId", ensureAuth, assignmentsController.downloadAssignmentFile
  )
 
+ router.put("/:assignmentId", ensureAuth, assignmentsController.updateAssignment)
+ router.delete("/:assignmentId", ensureAuth, assignmentsController.deleteAssignment)
+
  const parseAssignmentFiles = upload.array("files", 6)
 
  router.post("/", ensureAuth, (req, res, next) => {

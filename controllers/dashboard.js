@@ -40,11 +40,18 @@ exports.getDashboard = async (req, res) => {
 
     const completedTasks = tasksWithDueDates.filter(task => task.isComplete)
 
+    const summary = {
+        current: currentTasks.length + currentAssignments.length,
+        overdue: overDueTasks.length + overDueAssignments.length,
+        completed: completedTasks.length + completedAssignments.length,
+    }
+
     res.render("dashboard", {
         title: "Dashboard", 
         user: req.user,
         errors: req.flash("errors"), 
         success: req.flash('success'),
+        summary,
         currentTasks, 
         overDueTasks, 
         completedTasks, 
