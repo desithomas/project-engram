@@ -35,6 +35,35 @@
     </ul> 
 
 <% } %> 
+<!-- form to send data to the POST route-->
+
+<h2>Create a flashcard</h2>
+
+<% if (courses.length === 0) { %> 
+    <p>Please add a course in order to create a flashcard</p> 
+<% } else { %> 
+    <form action="/flashcards" method="POST">
+        <label for="courseId">Course</label> 
+        <select id="courseId" name="courseId" required>
+            <option value="">Select a course</option>
+            <% courses.forEach(course => { %> 
+            <option value="<%= course._id %>">
+                <%= course.title %> - <%= course.semester %> 
+            </option> 
+              <% }) %> 
+        </select>
+
+        <label for="question">Question</label>
+        <textarea id="question" name="question" required></textarea>
+
+        <label for="answer">Answer</label>
+        <textarea id="answer" name="answer" required></textarea>
+
+        <button type="submit">Create a flashcard</button>
+    </form>
+<% } %> 
+
+
 
 <h2>Your flashcards </h2> 
 <% if (flashcards.length === 0) { %> 
