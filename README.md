@@ -42,7 +42,7 @@ https://engrambydesiree.onrender.com
 PORT = 9000 (port being used for this application)
 DB_STRING = 
 SESSION_SECRET = 
-CLOUD_NAME = 'vs8eo5y1'
+CLOUD_NAME = 
 API_KEY = 
 API_SECRET = 
 GOOGLE_CLIENT_ID=
