@@ -40,10 +40,10 @@
     </form> 
 
     <% if (publicGoogleCalendarId) { %> 
-        <full-calendar id="engram-calendar" data-api-key="<%= googleCalendarApiKey %>" data-calendar-id="<%=publicGoogleCalendarId %>"></full-calendar> 
+        <full-calendar id="engramCalendar" data-api-key="<%= googleCalendarApiKey %>" data-calendar-id="<%=publicGoogleCalendarId %>"></full-calendar>
 
         <script> 
-        const calendarElement = document.querySelector('#engram-calendar') 
+        const calendarElement = document.querySelector('#engramCalendar')
         
         calendarElement.options = {
             colorScheme: "dark",

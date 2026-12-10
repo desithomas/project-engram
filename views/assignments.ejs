@@ -26,7 +26,7 @@
     <% if (courses.length === 0) { %>
         <p>Add a course before creating an assignment.</p>
     <% } else { %>
-    <form class="assignment-form" action="/assignments" method="POST" enctype="multipart/form-data">
+    <form class="assignmentForm" action="/assignments" method="POST" enctype="multipart/form-data">
     <label for="title">Assignment Name</label> 
     <input id="title" name="title" type="text" placeholder="Example: Data Story 2: AirBNB" required>
 
@@ -83,7 +83,7 @@
     </form> 
     <% } %>
 
-    <section class="assignment-list"> 
+    <section class="assignmentList">
         <h2> Your assignment</h2> 
 
         <% if (assignments.length === 0) { %> 
@@ -101,6 +101,12 @@
         
         <p>Due: <%= new Date(assignment.dueDate).toLocaleDateString() %></p>
         <p>Status: <%= assignment.status %></p>
+
+        <% if (assignment.status !== "completed" && assignment.status !== "abandoned") { %>
+            <form action="/assignments/<%= assignment._id %>/complete" method="POST">
+                <button type="submit">Mark complete</button>
+            </form>
+        <% } %>
     
     <% if (assignment.files.length > 0)  { %> 
     <h4> Attached files </h4> 
@@ -119,16 +125,16 @@
                 <form action="/assignments/<%= assignment._id %>" method="POST">
                     <input type="hidden" name="_method" value="PUT">
 
-                    <label for="assignment-title-<%= assignment._id %>">Assignment name</label>
+                    <label for="assignmentTitle<%= assignment._id %>">Assignment name</label>
                     <input
-                        id="assignment-title-<%= assignment._id %>"
+                        id="assignmentTitle<%= assignment._id %>"
                         name="title"
                         value="<%= assignment.title %>"
                         required
                     >
 
-                    <label for="assignment-course-<%= assignment._id %>">Course</label>
-                    <select id="assignment-course-<%= assignment._id %>" name="course" required>
+                    <label for="assignmentCourse<%= assignment._id %>">Course</label>
+                    <select id="assignmentCourse<%= assignment._id %>" name="course" required>
                         <option value="" disabled <%= assignment.course ? "" : "selected" %>>Select a course</option>
                         <% courses.forEach(course => { %>
                             <option
@@ -140,8 +146,8 @@
                         <% }) %>
                     </select>
 
-                    <label for="assignment-type-<%= assignment._id %>">Type of assignment</label>
-                    <select id="assignment-type-<%= assignment._id %>" name="assignmentType">
+                    <label for="assignmentType<%= assignment._id %>">Type of assignment</label>
+                    <select id="assignmentType<%= assignment._id %>" name="assignmentType">
                         <option value="">Select an assignment type</option>
                         <option value="homework" <%= assignment.assignmentType === "homework" ? "selected" : "" %>>Homework</option>
                         <option value="project" <%= assignment.assignmentType === "project" ? "selected" : "" %>>Project</option>
@@ -151,18 +157,18 @@
                         <option value="testExam" <%= assignment.assignmentType === "testExam" ? "selected" : "" %>>Test or exam</option>
                     </select>
 
-                    <label for="assignment-due-date-<%= assignment._id %>">Due date</label>
+                    <label for="assignmentDueDate<%= assignment._id %>">Due date</label>
                     <input
-                        id="assignment-due-date-<%= assignment._id %>"
+                        id="assignmentDueDate<%= assignment._id %>"
                         name="dueDate"
                         type="date"
                         value="<%= new Date(assignment.dueDate).toISOString().slice(0, 10) %>"
                         required
                     >
 
-                    <label for="assignment-estimated-hours-<%= assignment._id %>">Estimated time (hours)</label>
+                    <label for="assignmentEstimatedHours<%= assignment._id %>">Estimated time (hours)</label>
                     <input
-                        id="assignment-estimated-hours-<%= assignment._id %>"
+                        id="assignmentEstimatedHours<%= assignment._id %>"
                         name="estimatedCompletionTimeHours"
                         type="number"
                         min="0"
@@ -171,16 +177,16 @@
                         required
                     >
 
-                    <label for="assignment-energy-<%= assignment._id %>">Energy reserves</label>
-                    <select id="assignment-energy-<%= assignment._id %>" name="energyLevel">
+                    <label for="assignmentEnergy<%= assignment._id %>">Energy reserves</label>
+                    <select id="assignmentEnergy<%= assignment._id %>" name="energyLevel">
                         <option value="">Choose an energy level</option>
                         <option value="low" <%= assignment.energyLevel === "low" ? "selected" : "" %>>Low</option>
                         <option value="medium" <%= assignment.energyLevel === "medium" ? "selected" : "" %>>Medium</option>
                         <option value="high" <%= assignment.energyLevel === "high" ? "selected" : "" %>>High</option>
                     </select>
 
-                    <label for="assignment-status-<%= assignment._id %>">Status</label>
-                    <select id="assignment-status-<%= assignment._id %>" name="status" required>
+                    <label for="assignmentStatus<%= assignment._id %>">Status</label>
+                    <select id="assignmentStatus<%= assignment._id %>" name="status" required>
                         <option value="not started" <%= assignment.status === "not started" ? "selected" : "" %>>Not started</option>
                         <option value="in progress" <%= assignment.status === "in progress" ? "selected" : "" %>>In progress</option>
                         <option value="completed" <%= assignment.status === "completed" ? "selected" : "" %>>Completed</option>
@@ -188,9 +194,9 @@
                         <option value="abandoned" <%= assignment.status === "abandoned" ? "selected" : "" %>>Abandoned</option>
                     </select>
 
-                    <label for="assignment-instructions-<%= assignment._id %>">Instructions</label>
+                    <label for="assignmentInstructions<%= assignment._id %>">Instructions</label>
                     <textarea
-                        id="assignment-instructions-<%= assignment._id %>"
+                        id="assignmentInstructions<%= assignment._id %>"
                         name="instructions"
                         rows="4"
                     ><%= assignment.instructions || "" %></textarea>

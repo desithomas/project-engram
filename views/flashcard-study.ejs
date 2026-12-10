@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include("partials/header") %>
+
+    <main>
+        <h1>Study Flashcards</h1>
+        <nav aria-label="Flashcard navigation">
+            <a href="/courses">Return to courses</a>
+            <a href="/flashcards">Return to flashcards</a>
+        </nav>
+
+        <% if (errors.length) { %>
+            <% errors.forEach(error => { %>
+                <p role="alert"><%= error %></p>
+            <% }) %>
+        <% } %>
+
+        <% if (success.length) { %>
+            <% success.forEach(message => { %>
+                <p role="status"><%= message %></p>
+            <% }) %>
+        <% } %>
+
+        <form action="/flashcards/study" method="GET">
+            <label for="courseId">Study a course</label>
+            <select id="courseId" name="courseId">
+                <option value="">All courses</option>
+                <% courses.forEach(course => { %>
+                    <option value="<%= course._id %>"
+                        <%= selectedCourse && String(selectedCourse._id) === String(course._id) ? "selected" : "" %>>
+                        <%= course.title %> - <%= course.semester %>
+                    </option>
+                <% }) %>
+            </select>
+            <button type="submit">Show due cards</button>
+        </form>
+
+        <p>Cards due now: <%= dueCount %></p>
+        <% if (dueCount === 0) { %>
+            <p>No flashcards are due right now.</p>
+        <% } else { %>
+            <% reviewCategories.forEach(category => { %>
+                <% if (category.cards.length > 0) { %>
+                    <section class="studyCategory">
+                        <h2><%= category.title %></h2>
+                        <div class="deckCards">
+                            <% category.cards.forEach(card => { %>
+                                <article class="studyCard">
+                                    <p>
+                                        Course:
+                                        <%= card.course ? `${card.course.title} - ${card.course.semester}` : "Course unavailable" %>
+                                    </p>
+                                    <details class="flipFlashcard studyFlipFlashcard">
+                                        <summary class="insideFlashcard">
+                                            <span class="frontFlashcard">
+                                                <strong>Question</strong>
+                                                <span><%= card.question %></span>
+                                               
+                                            </span>
+                                            <span class="backFlashcard">
+                                                <strong>Answer</strong>
+                                                <span><%= card.answer %></span>
+                                        
+                                            </span>
+                                        </summary>
+                                    </details>
+                                    <form class="studyReviewForm" action="/flashcards/<%= card._id %>/review" method="POST">
+                                        <% if (selectedCourse) { %>
+                                            <input type="hidden" name="courseId" value="<%= selectedCourse._id %>">
+                                        <% } %>
+                                        <button type="submit" name="wasCorrect" value="true">I remembered this</button>
+                                        <button type="submit" name="wasCorrect" value="false">I need to review this</button>
+                                    </form>
+                                </article>
+                            <% }) %>
+                        </div>
+                    </section>
+                <% } %>
+            <% }) %>
+        <% } %>
+    </main>
+</body>
+</html>

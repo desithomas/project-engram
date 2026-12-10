@@ -10,6 +10,8 @@
 
 <%- include("partials/header") %> 
 
+<main>
+
 <% errors.forEach((error) => { %>
 <p role="alert"><%= typeof error === "string" ? error : error.msg %></p>
     <% }) %> 
@@ -18,10 +20,9 @@
 <p role="status"><%= typeof message === "string" ? message : message.msg %> </p>
 <% }) %> 
 
-    <h1>Dashboard</h1> 
+<h1>Dashboard</h1>
 <p> Welcome Back, <%=user.userName %>!</p> 
 
-<main>
         <nav aria-label="Dashboard quick links">
             <a href="/assignments">Manage assignments</a>
             <a href="/tasks">Manage tasks</a>
@@ -29,7 +30,7 @@
             <a href="/flashcards">Study flashcards</a>
         </nav>
 
-        <section class="dashboard-summary" aria-label="Academic work summary">
+        <section class="dashboardSummary" aria-label="Academic work summary">
             <h2>At a glance</h2>
             <ul>
                 <li><a href="#current">Current: <%= summary.current %></a></li>
@@ -38,10 +39,11 @@
             </ul>
         </section>
 
-    <section> 
-<!--Current Assignments section -->
-    <h2 id="current">Current</h2> 
-<h3>Your Assignments</h3> 
+    <div class="dashboardStatusGrid">
+    <section class="dashboardStatus" aria-labelledby="current">
+    <h2 id="current">Current</h2>
+    <section class="dashboardCategory">
+<h3>Assignments</h3>
 <% if (currentAssignments.length === 0) { %> 
     <p>No current assignments.</p>
 <% } else { %> 
@@ -67,7 +69,7 @@
 
 
 <!--Tasks Section -->
-<section> 
+<section class="dashboardCategory">
 <h3>Tasks</h3> 
 <% if (currentTasks.length === 0) { %> 
 <p> No current tasks on your list. </p> 
@@ -93,8 +95,12 @@
 <% } %> 
 </section> 
 
+    </section>
+
    <!--Completed Section-->
-        <h2 id="completed">Completed</h2> 
+        <section class="dashboardStatus" aria-labelledby="completed">
+        <h2 id="completed">Completed</h2>
+        <section class="dashboardCategory">
         <h3>Assignments</h3> 
         <% if (completedAssignments.length === 0) { %> 
         <p> No assignments have been completed (yet). </p> 
@@ -109,6 +115,8 @@
         </ul>
    <%  } %> 
 
+   </section>
+   <section class="dashboardCategory">
    <h3>Tasks</h3> 
    <% if (completedTasks.length === 0) { %> 
 <p>No completed tasks (yet).</p> 
@@ -119,11 +127,14 @@
         <% }) %> 
      </ul>
 <% } %> 
+</section>
 
+        </section>
 
 <!--OverDue Section-->
-<section> 
+<section class="dashboardStatus" aria-labelledby="overdue">
 <h2 id="overdue">Overdue</h2>
+<section class="dashboardCategory">
 <h3>Assignments </h3>
 <% if (overDueAssignments.length === 0) { %> 
     <p>No overdue assignments.</p>
@@ -132,9 +143,6 @@
         <% overDueAssignments.forEach(assignment => { %> 
         <li>
             <%= assignment.title %> (<%= assignment.course ? assignment.course.title : "Course unavailable" %>)
-            <form action="/assignments/<%= assignment._id %>/complete" method="POST">
-    <button type="submit">Mark complete</button>
-</form> 
             Overdue by <%= Math.abs(assignment.daysUntilDue) %> day(s)
         </li>
         <% }) %> 
@@ -144,7 +152,7 @@
 </section> 
 
 <!--Tasks Section-->
-<section> 
+<section class="dashboardCategory">
 <h3>Tasks </h3> 
 <% if (overDueTasks.length === 0) { %> 
     <p> No tasks are overdue. </p>
@@ -153,15 +161,14 @@
             <% overDueTasks.forEach(task => { %> 
 <li><%= task.title %> - 
 Overdue by <%= Math.abs(task.daysUntilDue) %> day(s) 
-<form action="/tasks/<%= task._id %>/complete" method="POST">
-    <button type="submit">Mark complete</button>
-</form>
 </li>
     <% }) %> 
             </ul> 
 <% } %>
-        </section>
+    </section>
 
+            </section>
+        </div>
      
 </main> 
 </body>

@@ -10,7 +10,7 @@
 
 <%- include("partials/header") %> 
     
-<main class="landing-page">
+<main class="landingPage">
     <h1>Plan your semester in one place</h1>
     <p>
         Engram brings your courses, assignments, tasks, and flashcards together
@@ -18,17 +18,17 @@
     </p>
 
     <% if (currentUser) { %>
-        <p><a href="/dashboard" class="sign-in-button">Go to your dashboard</a></p>
+        <p><a href="/dashboard" class="signInButton">Go to your dashboard</a></p>
     <% } else { %>
-        <nav class="join-us" aria-label="Get started">
-            <a class="sign-in-button" href="/signin">Sign in</a>
-            <a class="sign-up-button" href="/signup">Sign up</a>
+        <nav class="joinUs" aria-label="Get started">
+            <a class="signInButton" href="/signin">Sign in</a>
+            <a class="signUpButton" href="/signup">Sign up</a>
         </nav>
     <% } %>
 </main>
 
-<section aria-labelledby="engram-features">
-    <h2 id="engram-features">A study workspace built around your courses</h2>
+<section aria-labelledby="engramFeatures">
+    <h2 id="engramFeatures">A study workspace built around your courses</h2>
     <ul>
         <li><strong>Courses:</strong> organize your semester and the work connected to each class.</li>
         <li><strong>Assignments:</strong> track due dates, progress, instructions, and attached files.</li>
@@ -36,6 +36,24 @@
         <li><strong>Flashcards:</strong> create and review course-linked study cards.</li>
         <li><strong>Dashboard:</strong> see current, completed, and overdue work at a glance.</li>
     </ul>
+</section>
+
+<section aria-labelledby="flashcardsExplanation">
+    <h2 id="flashcardsExplanation">Core Feature: Flashcards</h2>
+    <p>
+        Engram's flashcards use Leitner-style spaced repetition. Traditionally, this system required physical boxes or a storage area for your cards. However, with Engram, your flashcards are digital which saves you space and gives you access to them wherever you go. 
+<br>
+<br>
+        Here's how it works: Your digital flashcards will be sorted into boxes based on how you rank your knowledge of the material. The better you rank your memory of the contents, the less you need to review (Box 3). If your memory of a card is a bit shaky, you can mark it as such and it will be moved back into Box 1 or Box 2. 
+<br>
+<br>
+        The goal is to have your flashcards in Box 3!
+    </p>
+    <p>
+        <a href="https://subjectguides.york.ac.uk/study-revision/leitner-system"
+           target="_blank"
+           rel="noopener noreferrer">Learn more about the Leitner system</a>
+    </p>
 </section>
 
 </body>

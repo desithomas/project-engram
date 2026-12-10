@@ -1,28 +1,28 @@
 const Course = require("../models/Courses")
 const Task = require("../models/Tasks")
 const Assignment = require('../models/Assignments')
-const Flashcard = require('../models/Flashcards')
 const mongoose = require("mongoose")
 
 exports.getCourses = async (req, res) => { 
     const courses = await Course.find({user: req.user._id}).sort({semester: 1, title: 1}).lean()
 
-    const tasks = await Task.find({
-        user: req.user._id, 
-        course: { $in: courses.map(course => course._id)},
-    }).sort({ dueDate: 1}).lean()
+    const courseIds = courses.map(course => course._id)
 
-    const courseTasks = courses.map(course => ({ 
-        ...course, 
+    const tasks = await Task.find({
+        user: req.user._id,
+        course: { $in: courseIds },
+    }).sort({ dueDate: 1 }).lean()
+
+    const courseList = courses.map(course => ({
+        ...course,
         tasks: tasks.filter(
-            task => task.course.toString()
- === course._id.toString())
+            task => String(task.course) === String(course._id))
     }))
 
     res.render("courses", {
         title: "Courses",
         user: req.user, 
-        courses: courseTasks, 
+        courses: courseList,
         errors: req.flash('errors'),
         success: req.flash('success')
     })

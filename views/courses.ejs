@@ -38,8 +38,9 @@
         <% if (courses.length === 0) { %> 
         <p>No courses have been added yet. </p> 
         <% } else { %> 
+    <div class="courseGrid">
     <% courses.forEach(course => { %> 
-    <section>
+    <section class="courseCard">
         <h2><%= course.title %></h2> 
         <p><%= course.semester %> </p> 
 
@@ -59,30 +60,41 @@
         </ul>
          <%   } %>
 
+         <h3>Flashcards</h3>
+         <p><a href="/flashcards/study?courseId=<%= course._id %>">Study this course's due flashcards</a></p>
 
 
-         <form action="/courses/<%= course._id %>" method="POST">
-            <input type="hidden" name="_method" value="PUT">
+         <details class="courseEdit">
+            <summary>Edit course</summary>
+            <form id="editCourse<%= course._id %>" action="/courses/<%= course._id %>" method="POST">
+                <input type="hidden" name="_method" value="PUT">
 
-            <label for="course-title-<%= course._id %>">Course name</label>
-            <input id="course-title-<%= course._id %>" name="title" value="<%= course.title %>" required>
+                <label for="courseTitle<%= course._id %>">Course name</label>
+                <input id="courseTitle<%= course._id %>" name="title" value="<%= course.title %>" required>
 
-            <label for="course-semester-<%= course._id %>">Semester</label>
+                <label for="courseSemester<%= course._id %>">Semester</label>
+                <input id="courseSemester<%= course._id %>" name="semester" value="<%= course.semester %>" required>
+            </form>
+         </details>
 
-            <input id="course-semester-<%= course._id %>" name="semester" value="<%= course.semester %>" required>
-
-            <button type="submit">Save changes</button>
-         </form>
-
-
-         <form action="/courses/<%= course._id %>"
-    method="POST" onsubmit="return confirm('Confirm that you wish to delete this course.')"
->
-    <input type="hidden" name="_method" value="DELETE">
-    <button type="submit">Delete course</button>
-</form>
+         <div class="courseActions">
+            <button
+                class="saveCourseButton"
+                type="submit"
+                form="editCourse<%= course._id %>"
+            >Save changes</button>
+            <form
+                action="/courses/<%= course._id %>"
+                method="POST"
+                onsubmit="return confirm('Confirm that you wish to delete this course.')"
+            >
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit">Delete course</button>
+            </form>
+         </div>
     </section>
     <% }) %> 
+</div>
     <% } %> 
  
 </body>

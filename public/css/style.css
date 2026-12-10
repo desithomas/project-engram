@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Bonheur+Royale&display=swap");
+
 * {
     box-sizing: border-box;
 }
@@ -27,6 +29,11 @@ header nav a {
     padding: 0.5rem 0.75rem;
     text-decoration: none;
     border-radius: 8px;
+}
+
+header > a {
+    font-family: "Bonheur Royale", cursive;
+    font-size: 2.25rem;
 }
 
 
@@ -68,11 +75,11 @@ main {
 }
 
 main > form,
-.signin-form,
+.signInForm,
 main > section,
 main article,
-.landing-page,
-.dashboard-summary {
+.landingPage,
+.dashboardSummary {
     margin: 1rem auto;
     padding: 1.25rem;
     background: white;
@@ -89,12 +96,12 @@ body > section {
     border-radius: 12px;
 }
 
-.signin-form {
+.signInForm {
     width: 90%;
     max-width: 900px;
 }
 
-.signin-form,
+.signInForm,
 main > form,
 details form,
 body > section form {
@@ -104,17 +111,56 @@ body > section form {
 }
 
 main > form button,
-.signin-form button,
+.signInForm button,
 details form button,
 body > section form button {
     align-self: flex-start;
 }
 
-.landing-page {
+.taskList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.taskCard {
+    padding: 1.25rem;
+    border: 1px solid #d9e3e3;
+    border-left: 5px solid #f45b69;
+    border-radius: 12px;
+    background: white;
+}
+
+.taskTitle {
+    margin: 0 0 1rem;
+    font-weight: bold;
+}
+
+.taskCard details {
+    margin: 0 0 0.75rem;
+    background: #f8f6f1;
+}
+
+.taskButtons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.taskButtons form {
+    margin: 0;
+}
+
+.landingPage {
     border-top: 5px solid #177e89;
 }
 
-.assignment-form label {
+.assignmentForm label {
     font-weight: bold;
 }
 
@@ -130,9 +176,9 @@ textarea {
     background: white;
 }
 
-.assignment-form input,
-.assignment-form select,
-.assignment-form textarea {
+.assignmentForm input,
+.assignmentForm select,
+.assignmentForm textarea {
     padding: 0.7rem;
     font: inherit;
 }
@@ -142,8 +188,8 @@ textarea {
 }
 
 button,
-.sign-in-button,
-.sign-up-button {
+.signInButton,
+.signUpButton {
     display: inline-block;
     padding: 0.7rem 1rem;
     border: 0;
@@ -155,33 +201,33 @@ button,
 }
 
 button:hover,
-.sign-in-button:hover {
+.signInButton:hover {
     background: #084c61;
     color: white;
 }
 
-.sign-up-button {
+.signUpButton {
     background: #db3a34;
 }
 
-.sign-up-button:hover {
+.signUpButton:hover {
     background: #084c61;
     color: white;
 }
 
-.assignment-form button {
+.assignmentForm button {
     align-self: flex-start;
     font: inherit;
 }
 
-.assignment-list {
+.assignmentList {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
 }
 
-.assignment-list h2,
-.assignment-list > p {
+.assignmentList h2,
+.assignmentList > p {
     flex-basis: 100%;
 }
 
@@ -193,7 +239,7 @@ button:hover,
     background: #f8f6f1;
 }
 
-.dashboard-summary ul {
+.dashboardSummary ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -201,7 +247,7 @@ button:hover,
     list-style: none;
 }
 
-.dashboard-summary li a {
+.dashboardSummary li a {
     display: inline-block;
     padding: 0.65rem 0.85rem;
     border: 1px solid #d9e3e3;
@@ -210,12 +256,143 @@ button:hover,
     text-decoration: none;
 }
 
+.dashboardStatusGrid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.dashboardStatus {
+    flex: 1 1 260px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.dashboardStatus > h2 {
+    margin: 0 0 1rem;
+}
+
+.dashboardCategory {
+    margin: 0 0 1rem;
+    padding: 1.25rem;
+    border: 1px solid #d9e3e3;
+    border-left: 5px solid #f45b69;
+    border-radius: 12px;
+    background: white;
+}
+
+.dashboardCategory ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 details {
     margin: 1rem 0;
     padding: 1rem;
     border: 1px solid #d9e3e3;
     border-radius: 10px;
     background: white;
+}
+
+.courseGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 900px;
+    margin: 1rem auto;
+    padding: 0 1rem;
+}
+
+.courseCard {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid #d9e3e3;
+    border-radius: 12px;
+    background: white;
+}
+
+.courseEdit summary {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    background: #177e89;
+    color: white;
+    list-style: none;
+}
+
+.courseEdit summary:hover {
+    background: #084c61;
+}
+
+.courseEdit summary::-webkit-details-marker {
+    display: none;
+}
+
+.courseActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.courseActions form {
+    margin: 0;
+}
+
+.courseActions .saveCourseButton {
+    display: none;
+}
+
+.courseEdit[open] + .courseActions .saveCourseButton {
+    display: inline-block;
+}
+
+.deckCards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem 0 0;
+}
+
+.deckCards article,
+.deckCards > details {
+    flex: 1 1 260px;
+    max-width: calc(50% - 0.5rem);
+    min-width: 0;
+    margin: 0;
+}
+
+.studyCard {
+    max-width: 640px;
+}
+
+.studyReviewForm {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.studyReviewForm button {
+    flex: 1 1 11rem;
+}
+
+.studyFlipFlashcard[open] + .studyReviewForm {
+    display: flex;
 }
 
 summary {
@@ -236,7 +413,7 @@ summary {
     background: #eaf5f3;
 }
 
-.flip-flashcard {
+.flipFlashcard {
     margin: 1rem 0;
     padding: 0; 
     border: 0;
@@ -244,7 +421,7 @@ summary {
     perspective: 1000px;
 }
 
-.inside-flashcard {
+.insideFlashcard {
     position: relative; 
     display: block;
     height: 16rem;
@@ -254,11 +431,11 @@ summary {
     transition: transform 0.6s;
 }
 
-.inside-flashcard::-webkit-details-marker {
+.insideFlashcard::-webkit-details-marker {
 display: none;
 }
 
-.front-flashcard, .back-flashcard {
+.frontFlashcard, .backFlashcard {
     position: absolute; 
     top: 0; 
     right: 0; 
@@ -277,15 +454,15 @@ display: none;
     backface-visibility: hidden;
 }
 
-.back-flashcard {
+.backFlashcard {
     transform: rotateY(180deg);
 }
 
-.flip-flashcard:hover .inside-flashcard, .flip-flashcard[open] .inside-flashcard {
+.flipFlashcard:hover .insideFlashcard, .flipFlashcard[open] .insideFlashcard {
     transform: rotateY(180deg)
 }
 
-/* This yellow outline for user focus */
+/* This yellow outline for the user focus */
 :focus {
     outline: 3px solid #ffc857;
     outline-offset: 2px;
@@ -301,4 +478,10 @@ display: none;
     header nav {
         flex-wrap: wrap;
     }
+
+    .deckCards article,
+    .deckCards > details {
+        max-width: 100%;
+    }
+
 }
