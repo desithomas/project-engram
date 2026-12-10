@@ -33,19 +33,51 @@
     <p role="status"><%= message %></p> 
     <% }) %> 
 
-    <form action="/calendar/public-id" method="POST"> 
-        <label for="publicGoogleCalendarId"> Public Calendar Id </label>
-        <input id="publicGoogleCalendarId" name="publicGoogleCalendarId" type='text' value="<%= publicGoogleCalendarId %>" required>
+    <% if (isGoogleCalendarConnected) { %>
+        <p>Google Calendar is connected. Events from your primary calendar appear here as read-only.</p>
+        <p><a href="/auth/google/calendar">Reconnect Google Calendar</a></p>
+    <% } else { %>
+        <p>Connect Google Calendar to view your events here.</p>
+        <p><a href="/auth/google/calendar">Connect Google Calendar</a></p>
+    <% } %>
 
-        <button type="submit">Save Calendar ID</button> 
-    </form> 
+    <form action="/calendar/public-id" method="POST">
+        <label for="publicGoogleCalendarId">Public Google Calendar ID (optional)</label>
+        <input id="publicGoogleCalendarId" name="publicGoogleCalendarId" type="text" value="<%= publicGoogleCalendarId %>">
 
-    <% if (publicGoogleCalendarId) { %> 
-        <full-calendar id="engramCalendar" data-api-key="<%= googleCalendarApiKey %>" data-calendar-id="<%=publicGoogleCalendarId %>"></full-calendar>
+        <button type="submit">Save Calendar ID</button>
+    </form>
 
-        <script> 
+    <% if (isGoogleCalendarConnected || publicGoogleCalendarId) { %>
+        <p id="calendarLoadError" role="alert" aria-live="polite"></p>
+        <full-calendar id="engramCalendar" data-api-key="<%= googleCalendarApiKey %>" data-calendar-id="<%= publicGoogleCalendarId %>" data-connected="<%= isGoogleCalendarConnected %>"></full-calendar>
+        <script>
         const calendarElement = document.querySelector('#engramCalendar')
-        
+        const eventSources = []
+        const calendarLoadError = document.querySelector('#calendarLoadError')
+
+        async function loadGoogleCalendarEvents(fetchInfo) {
+            const query = new URLSearchParams({
+                start: fetchInfo.startStr,
+                end: fetchInfo.endStr
+            })
+            const response = await fetch(`/calendar/events?${query}`)
+            if (!response.ok) {
+                throw new Error('Unable to load your Google Calendar events.')
+            }
+            return response.json()
+        }
+
+        if (calendarElement.dataset.connected === 'true') {
+            eventSources.push(loadGoogleCalendarEvents)
+        }
+
+        if (calendarElement.dataset.calendarId && calendarElement.dataset.apiKey) {
+            eventSources.push({
+                googleCalendarId: calendarElement.dataset.calendarId
+            })
+        }
+
         calendarElement.options = {
             colorScheme: "dark",
             initialView: "dayGridMonth", 
@@ -54,16 +86,22 @@
                 center: 'title', 
                 right: 'dayGridMonth, timeGridWeek, timeGridDay'
             },
-            editable: false, 
-            selectable: false, 
-            googleCalendarApiKey: calendarElement.dataset.apiKey, 
-            events: {
-                googleCalendarId: calendarElement.dataset.calendarId
+            editable: false,
+            selectable: false,
+            googleCalendarApiKey: calendarElement.dataset.apiKey,
+            eventSources,
+            eventSourceFailure: () => {
+                calendarLoadError.textContent = 'Unable to load calendar events. Please reconnect Google Calendar or check your public calendar settings.'
+            },
+            eventSourceSuccess: () => {
+                calendarLoadError.textContent = ''
             }
-
         }
         </script>
-        <% } %> 
+    <% } %>
+    <% if (publicGoogleCalendarId && !googleCalendarApiKey) { %>
+        <p role="alert">A Google Calendar API key is required to show the optional public calendar.</p>
+    <% } %>
 </main>
 </body>
 </html>

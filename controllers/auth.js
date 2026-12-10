@@ -4,7 +4,7 @@ const User = require("../models/User");
 const crypto = require("crypto");
 const {
   createOAuthClient,
-  GOOGLE_CALENDAR_SCOPES,
+  googleCalendarScopes,
   encryptGoogleCalendarRefreshToken,
 } = require("../config/googleCalendar");
 
@@ -156,13 +156,11 @@ exports.startGoogleCalendarOAuth = (req, res) => {
     access_type: "offline",
     // Enable incremental authorization. Recommended as a best practice.
     include_granted_scopes: true,
-    scope: GOOGLE_CALENDAR_SCOPES,
+    scope: googleCalendarScopes,
     state: state,
   };
 
-  if (!req.user.googleCalendarTokens?.encryptedRefreshToken) {
-    authorizationOptions.prompt = "consent";
-  }
+  authorizationOptions.prompt = "consent";
 
   const authorizationUrl = oauth2Client.generateAuthUrl(authorizationOptions);
   return res.redirect(authorizationUrl);

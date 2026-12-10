@@ -16,6 +16,7 @@ const calendarController = require("../controllers/calendar")
 router.get("/", homeController.getIndex);
 
 router.get('/calendar', ensureAuth, calendarController.getCalendar)
+router.get('/calendar/events', ensureAuth, calendarController.getGoogleCalendarEvents)
 router.post('/calendar/public-id', ensureAuth, calendarController.savePublicCalendarId)
 
 
