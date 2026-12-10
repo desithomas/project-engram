@@ -7,6 +7,10 @@ const {ensureAuth } = require('../middleware/auth')
 //UPDATE
 router.get('/',(req, res, next) => {console.log('[flashcards] GET /flashcards matching'); next()} , ensureAuth, flashcardsController.getFlashcard)
 
+router.get('/study', ensureAuth, flashcardsController.studyFlashcards)
+
+router.post('/:flashcardId/review', ensureAuth, flashcardsController.reviewFlashcard)
+
 
 //POST
 router.post('/', 

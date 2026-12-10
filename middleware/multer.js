@@ -33,11 +33,5 @@ cb(null, true)
   }, 
 })
 
-    //check that your media provider allows all file formats listed to be uploaded 
-//     if (ext !== ".jpg" && ext !== ".jpeg" && ext !== ".png") {
-//       cb(new Error("File type is not supported"), false);
-//       return;
-//     }
-//     cb(null, true);
-//   },
-// });
+  
+

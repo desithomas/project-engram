@@ -24,6 +24,7 @@
     <%- include('partials/header') %> 
 <main>
     <h1>Calendar</h1>
+    <p><a href="/dashboard">Return to Dashboard</a></p>
 
     <% errors.forEach((error) => { %> 
     <p role="alert"><%= error %></p> 
@@ -40,10 +41,10 @@
     </form> 
 
     <% if (publicGoogleCalendarId) { %> 
-        <full-calendar id="engram-calendar" data-api-key="<%= googleCalendarApiKey %>" data-calendar-id="<%=publicGoogleCalendarId %>"></full-calendar> 
+        <full-calendar id="engramCalendar" data-api-key="<%= googleCalendarApiKey %>" data-calendar-id="<%=publicGoogleCalendarId %>"></full-calendar>
 
         <script> 
-        const calendarElement = document.querySelector('#engram-calendar') 
+        const calendarElement = document.querySelector('#engramCalendar')
         
         calendarElement.options = {
             colorScheme: "dark",
