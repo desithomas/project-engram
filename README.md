@@ -39,7 +39,7 @@ https://engrambydesiree.onrender.com
 3. **Create your .env file:**
    * Create a .env file inside of the config folder with the following keys. Please note that you will have to supply your own credentials when running locally.
 ```bash
-PORT = 9000 (port being used for this application)
+PORT = 9000 
 DB_STRING = 
 SESSION_SECRET = 
 CLOUD_NAME = 
