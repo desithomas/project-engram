@@ -146,6 +146,10 @@ exports.postSignup = async (req, res, next) => {
   }
 };
 
+
+//When user clicks to connect to the Google calendar, the app O'Auth route calls this right here which makes a state value and then send the user to Google with the scope requested. Then Google sends the user back with the callback route, checks the state and takes the tokens and saves them to the specific user so they don't have to keep signing in. 
+
+//at the point the calendar loads, the page will req the events for the date range being displayed on the calendar. 
 exports.startGoogleCalendarOAuth = (req, res) => {
   const state = crypto.randomBytes(32).toString("hex");
   req.session.googleCalendarOAuthState = state;
@@ -165,7 +169,7 @@ exports.startGoogleCalendarOAuth = (req, res) => {
   const authorizationUrl = oauth2Client.generateAuthUrl(authorizationOptions);
   return res.redirect(authorizationUrl);
 };
-
+//this is checking the state and is dealing with the tokensd 
 exports.googleCalendarCallback = async (req, res, next) => {
   const expectedState = req.session.googleCalendarOAuthState;
   const returnedState = req.query.state;
